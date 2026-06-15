@@ -37,9 +37,10 @@ heroImageAlt: "Descrizione visiva dell'immagine di copertina"
 author: "HablaSmart"
 
 # FEATURED — true = appare in homepage tra gli articoli in evidenza
-featured: true
+featured: false
 
 # DRAFT — true = articolo invisibile nel sito (modalità bozza)
+# ⚠ LASCIA SEMPRE draft: true NEL TEMPLATE — cambialo solo nel file copiato
 draft: false
 ---
 
