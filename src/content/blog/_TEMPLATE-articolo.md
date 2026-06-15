@@ -41,7 +41,7 @@ featured: false
 
 # DRAFT — true = articolo invisibile nel sito (modalità bozza)
 # ⚠ LASCIA SEMPRE draft: true NEL TEMPLATE — cambialo solo nel file copiato
-draft: false
+draft: true
 ---
 
 <!--
