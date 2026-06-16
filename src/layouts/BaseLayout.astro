@@ -141,15 +141,16 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
 
     /* ============================================================
        HEADER — scroll shadow
+       Usa document.getElementById ad ogni frame così funziona
+       anche dopo lo swap delle View Transitions.
     ============================================================ */
     (function () {
-      const header = document.getElementById('site-header');
-      if (!header) return;
       let ticking = false;
       window.addEventListener('scroll', () => {
         if (!ticking) {
           requestAnimationFrame(() => {
-            header.classList.toggle('scrolled', window.scrollY > 20);
+            document.getElementById('site-header')
+              ?.classList.toggle('scrolled', window.scrollY > 20);
             ticking = false;
           });
           ticking = true;
@@ -159,12 +160,33 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
 
     /* ============================================================
        HAMBURGER — mobile menu
+       initHamburger() viene richiamato dopo ogni View Transition
+       (astro:after-swap) e usa AbortController per rimuovere i
+       vecchi listener prima di aggiungerne di nuovi.
     ============================================================ */
-    (function () {
+    let _hamburgerAC: AbortController | null = null;
+
+    function initHamburger() {
+      if (_hamburgerAC) _hamburgerAC.abort();
+      _hamburgerAC = new AbortController();
+      const signal = _hamburgerAC.signal;
+
       const btn  = document.getElementById('hamburger');
       const menu = document.getElementById('mobile-menu');
       if (!btn || !menu) return;
+
       let open = false;
+
+      const close = () => {
+        if (!open) return;
+        open = false;
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('open');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
       const toggle = () => {
         open = !open;
         btn.classList.toggle('open', open);
@@ -173,11 +195,26 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
         menu.setAttribute('aria-hidden', String(!open));
         document.body.style.overflow = open ? 'hidden' : '';
       };
-      btn.addEventListener('click', toggle);
-      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (open) toggle(); }));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) toggle(); });
-      window.addEventListener('resize', () => { if (window.innerWidth > 768 && open) toggle(); }, { passive: true });
-    })();
+
+      btn.addEventListener('click', toggle, { signal });
+      menu.querySelectorAll('a').forEach(a =>
+        a.addEventListener('click', close, { signal })
+      );
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') close();
+      }, { signal });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) close();
+      }, { passive: true, signal });
+    }
+
+    initHamburger();
+    document.addEventListener('astro:after-swap', initHamburger);
+
+    // Resetta body overflow se il menu era aperto durante la navigazione
+    document.addEventListener('astro:before-swap', () => {
+      document.body.style.overflow = '';
+    });
 
     /* ============================================================
        SMOOTH SCROLL — anchor links
