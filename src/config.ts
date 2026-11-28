@@ -10,7 +10,7 @@ export const EMAIL = 'info@hablasmart.it';
  * (esempio: '393331234567').
  * Se resta vuoto, i pulsanti WhatsApp rimandano alla pagina contatti.
  */
-export const WHATSAPP_NUMBER = '';
+export const WHATSAPP_NUMBER = '393483691105';
 
 export function whatsappLink(message = 'Ciao, vorrei un preventivo per il mio sito.'): string {
   if (!WHATSAPP_NUMBER) return '/contatti/';
