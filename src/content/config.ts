@@ -13,6 +13,10 @@ const blogCollection = defineCollection({
     updatedDate: z.coerce.date().optional(),
     category: z.enum(['Siti web', 'E-commerce', 'Software', 'Consigli']),
     author: z.string().optional().default('Habla Smart'),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    imageFocus: z.string().optional(),
+    video: z.string().optional(),
     draft: z.boolean().optional().default(false),
   }),
 });

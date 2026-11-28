@@ -3,6 +3,8 @@ title: "Quanto costa un sito web per un'attività locale?"
 description: "Prezzi reali di un sito vetrina e di un e-commerce per negozi e professionisti: cosa è incluso, cosa cambia il costo e come non farsi fregare."
 pubDate: 2026-11-28
 category: "Consigli"
+image: "/blog-img/quanto-costa-un-sito.webp"
+imageAlt: "Un professionista pensieroso a un tavolo, mentre valuta un preventivo"
 ---
 
 Se hai uno studio, un negozio o un'attività locale e stai pensando a un sito, la prima domanda è sempre la stessa: **quanto costa?** La risposta onesta è "dipende". Ma non è una risposta utile. Ecco cifre e criteri chiari.

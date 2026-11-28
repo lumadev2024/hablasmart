@@ -25,11 +25,19 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
       <h1 class="a-h1" style="max-width:26ch">{post.data.title}</h1>
     </div>
   </section>
-  <article class="a-section a-white">
+  <article class="a-section a-white" style="padding-top:2.5rem">
     <div class="container">
+      {post.data.image && (
+        <figure class="a-photo a-photo--wide a-article-photo">
+          <img src={post.data.image} alt={post.data.imageAlt ?? ''} width="1200" height="675" style={`object-position:${post.data.imageFocus ?? 'center'}`} />
+        </figure>
+      )}
       <div class="a-prose"><Content /></div>
-      <div class="a-prose" style="margin-top:3rem">
-        <a href="/blog/" class="a-btn a-btn--line a-btn--sm">Tutti gli articoli</a>
+      <div class="a-prose a-article-cta">
+        <h2 style="margin-top:0">Vuoi un sito che porta clienti?</h2>
+        <p>Raccontaci la tua attività. Ti rispondiamo con una proposta chiara, per iscritto, gratuita e senza impegno.</p>
+        <a href="/contatti/" class="a-btn a-btn--primary">Chiedi un preventivo gratuito</a>
+        <a href="/blog/" class="a-btn a-btn--line">Tutti gli articoli</a>
       </div>
     </div>
   </article>

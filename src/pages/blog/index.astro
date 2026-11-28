@@ -25,16 +25,18 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
     <div class="container">
       {posts.length === 0
         ? <p>Presto i primi articoli.</p>
-        : <div class="a-posts">
+        : <div class="a-cards a-cards--blog">
             {posts.map(post => (
-              <article class="a-post">
-                <p class="a-post-meta">{post.data.category}<br />{fmt.format(post.data.pubDate)}<br />{readingTime(post.body)} min di lettura</p>
-                <div>
-                  <h2><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h2>
+              <a class="a-card" href={`/blog/${post.slug}/`}>
+                {post.data.image && (
+                  <figure class="a-photo a-photo--card"><img src={post.data.image} alt="" width="1200" height="750" loading="lazy" style={`object-position:${post.data.imageFocus ?? 'center'}`} /></figure>
+                )}
+                <div class="a-card-body">
+                  <p class="a-for">{post.data.category} · {readingTime(post.body)} min di lettura</p>
+                  <h2 class="a-h3">{post.data.title}</h2>
                   <p>{post.data.description}</p>
-                  <a class="a-link" href={`/blog/${post.slug}/`}>Leggi l'articolo</a>
                 </div>
-              </article>
+              </a>
             ))}
           </div>}
     </div>
