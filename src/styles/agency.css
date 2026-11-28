@@ -396,7 +396,7 @@ a { text-underline-offset: 3px; }
 .a-pains li b { display: block; color: var(--ink); font-family: var(--font-serif); font-size: 1.05rem; margin-bottom: .35rem; }
 .a-pains-cta { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .a-steps-cta { margin: 2.5rem 0 0; }
-.a-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem); background: #0a1424; border-left: 4px solid var(--cy); border-radius: 8px; color: var(--on-dark); }
+.a-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem); background: #0a1424; border: 1px solid rgba(34,211,238,.35); border-radius: 8px; color: var(--on-dark); }
 .a-band strong { display: block; font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: .25rem; }
 .a-band p { margin: 0; color: var(--on-dark-2); }
 .a-band-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
