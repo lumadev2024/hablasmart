@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BrowserFrame from '@/components/BrowserFrame.astro';
+import LeadForm from '@/components/LeadForm.astro';
 import { PRICES, PROJECTS, whatsappLink, hasWhatsapp } from '@/config';
 
 const [giuffre, licciardiello, ottico] = PROJECTS;
@@ -18,9 +19,14 @@ const [giuffre, licciardiello, ottico] = PROJECTS;
         <div class="a-actions">
           <a href="/contatti/" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
           {hasWhatsapp && <a href={whatsappLink()} class="a-btn a-btn--line a-btn--lg">Scrivici su WhatsApp</a>}
-          <a href="/lavori/" class="a-btn a-btn--line a-btn--lg">Guarda i lavori</a>
+          <a href="/preventivo/" class="a-btn a-btn--line a-btn--lg">Calcola quanto costa</a>
         </div>
         <p class="a-hero-note">Sito vetrina da 600 €. Preventivo gratuito, senza impegno.</p>
+        <ul class="a-trust">
+          <li>Risposta entro un giorno lavorativo</li>
+          <li>Prezzo scritto prima di iniziare</li>
+          <li>Parli con chi costruisce il sito</li>
+        </ul>
       </div>
       <div class="a-frames">
         <BrowserFrame src={giuffre.image} label={giuffre.host} alt={giuffre.alt} eager />
@@ -37,6 +43,24 @@ const [giuffre, licciardiello, ottico] = PROJECTS;
       <span>E-commerce di ottica in arrivo</span>
     </div>
   </div>
+
+  <section class="a-section a-white">
+    <div class="container">
+      <div class="a-head">
+        <h2 class="a-h2">Ti riconosci in una di queste?</h2>
+        <p class="a-lead">Sono i motivi per cui un'attività perde clienti online. Si risolvono tutti.</p>
+      </div>
+      <ul class="a-pains">
+        <li><b>Su Google non esci.</b> Chi cerca quello che fai nella tua zona trova i concorrenti.</li>
+        <li><b>Un sito non ce l'hai.</b> Hai Instagram o una pagina Facebook, ma non basta per essere scelto.</li>
+        <li><b>Ce l'hai, ma è vecchio.</b> Su telefono si legge male e fa dubitare chi lo apre.</li>
+        <li><b>Arrivano visite, non chiamate.</b> Manca chi dice al cliente cosa fare: chiama, prenota, scrivi.</li>
+        <li><b>Vendi solo in negozio.</b> A negozio chiuso non incassi, e i clienti lontani non ti trovano.</li>
+        <li><b>Perdi ore ogni settimana.</b> Fogli Excel, ordini a mano, dati ricopiati da un programma all'altro.</li>
+      </ul>
+      <p class="a-pains-cta"><a href="/contatti/" class="a-btn a-btn--primary">Dicci qual è il tuo caso</a></p>
+    </div>
+  </section>
 
   <section class="a-section a-light">
     <div class="container">
@@ -140,13 +164,36 @@ const [giuffre, licciardiello, ottico] = PROJECTS;
     </div>
   </section>
 
-  <section class="a-section a-cta a-dark2">
-    <div class="container a-cta-inner">
+  <section class="a-section a-white">
+    <div class="container">
+      <div class="a-head">
+        <h2 class="a-h2">Domande che ci fanno quasi tutti</h2>
+      </div>
+      <div class="a-faq">
+        <details><summary>Quanto costa un sito?</summary><p>Il sito vetrina parte da 600 €, il negozio online Shopify da 1.800 €. Il software su misura si valuta caso per caso. Prova il <a class="a-link" href="/preventivo/">calcolatore</a> per una stima in un minuto.</p></details>
+        <details><summary>Quanto tempo ci vuole?</summary><p>Per un sito vetrina di solito poche settimane, dal momento in cui abbiamo testi e foto. Il tempo preciso è scritto nel preventivo.</p></details>
+        <details><summary>Devo preparare io i testi?</summary><p>Basta che ci racconti la tua attività. I testi li scriviamo noi, chiari e pensati per far contattare.</p></details>
+        <details><summary>Cosa succede dopo la messa online?</summary><p>Restiamo a disposizione per modifiche e dubbi. L'assistenza è facoltativa e parte da 29 € al mese.</p></details>
+        <details><summary>Il preventivo costa qualcosa?</summary><p>No. È gratuito e senza impegno, e lo ricevi per iscritto.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-cta a-dark2" id="preventivo">
+    <div class="container a-cta-split">
       <div>
         <h2 class="a-h2">Il tuo concorrente ha già un sito che lavora per lui.</h2>
-        <p class="a-lead">Raccontaci la tua attività. Il preventivo è gratuito e senza impegno.</p>
+        <p class="a-lead">Compila il modulo: ti rispondiamo entro un giorno lavorativo con una proposta chiara.</p>
+        <ul class="a-ticks a-ticks--dark">
+          <li>Preventivo gratuito e senza impegno</li>
+          <li>Prezzo e tempi scritti prima di iniziare</li>
+          <li>Parli direttamente con chi costruisce il sito</li>
+        </ul>
+        <p class="a-cta-alt">Vuoi prima farti un'idea? <a class="a-link" href="/preventivo/">Calcola quanto costa</a>.</p>
       </div>
-      <a href="/contatti/" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
+      <div class="a-formcard">
+        <LeadForm compact id="home" />
+      </div>
     </div>
   </section>
 

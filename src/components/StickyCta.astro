@@ -1,0 +1,8 @@
+---
+import { whatsappLink, hasWhatsapp } from '@/config';
+---
+
+<div class="a-sticky" role="complementary" aria-label="Contattaci">
+  {hasWhatsapp && <a class="a-btn a-btn--line" href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+  <a class="a-btn a-btn--primary" href="/contatti/">Chiedi un preventivo</a>
+</div>

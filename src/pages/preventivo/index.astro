@@ -1,0 +1,126 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * Listino del calcolatore. Importi in euro, modificabili qui.
+ * La stima è sempre "da": il preventivo definitivo arriva per iscritto.
+ */
+const CALC = {
+  'Sito vetrina': {
+    base: 600,
+    extras: [
+      { id: 'pagine', label: 'Più di 6 pagine', add: 200 },
+      { id: 'prenota', label: 'Prenotazione o richiesta appuntamento online', add: 250 },
+      { id: 'blog', label: 'Blog o novità da aggiornare', add: 150 },
+      { id: 'lingue', label: 'Sito in più lingue', add: 200 },
+    ],
+  },
+  'E-commerce': {
+    base: 1800,
+    extras: [
+      { id: 'prodotti', label: 'Più di 50 prodotti da caricare', add: 300 },
+      { id: 'spedizioni', label: 'Spedizioni o pagamenti particolari', add: 200 },
+      { id: 'lingue', label: 'Negozio in più lingue', add: 250 },
+    ],
+  },
+  'Software su misura': { base: 0, extras: [] },
+};
+---
+
+<BaseLayout
+  title="Quanto costa il tuo sito? Calcolatore di preventivo"
+  description="Scopri in un minuto da quanto parte il tuo sito vetrina, negozio online o software. Stima indicativa, poi preventivo gratuito e per iscritto."
+>
+
+  <section class="a-pagehead">
+    <div class="container">
+      <h1 class="a-h1">Quanto costa il tuo sito?</h1>
+      <p class="a-lead">Rispondi a due domande. Ti diciamo da quanto parte. Poi il preventivo preciso lo prepariamo noi, gratis.</p>
+    </div>
+  </section>
+
+  <section class="a-section a-light">
+    <div class="container a-calc" data-calc={JSON.stringify(CALC)}>
+
+      <div class="a-calc-main">
+        <fieldset class="a-calc-step">
+          <legend><span>1</span> Cosa ti serve?</legend>
+          <label class="a-choice"><input type="radio" name="tipo" value="Sito vetrina" checked /><span><b>Un sito vetrina</b>Per farti trovare e contattare</span></label>
+          <label class="a-choice"><input type="radio" name="tipo" value="E-commerce" /><span><b>Un negozio online</b>Per vendere anche a negozio chiuso</span></label>
+          <label class="a-choice"><input type="radio" name="tipo" value="Software su misura" /><span><b>Un software su misura</b>Gestionale, automazioni, portali</span></label>
+        </fieldset>
+
+        <fieldset class="a-calc-step" id="extras-step">
+          <legend><span>2</span> Ti serve anche qualcosa di questo?</legend>
+          <div id="extras"></div>
+        </fieldset>
+      </div>
+
+      <aside class="a-calc-result" aria-live="polite">
+        <p class="a-calc-label">Il tuo progetto parte</p>
+        <p class="a-calc-price" id="calc-price">da 600 €</p>
+        <p class="a-calc-sub" id="calc-sub">Stima indicativa, IVA esclusa.</p>
+        <ul class="a-ticks" id="calc-list"></ul>
+        <a class="a-btn a-btn--primary a-btn--lg" id="calc-cta" href="/contatti/">Chiedi il preventivo preciso</a>
+        <p class="a-note">Gratis, senza impegno. Ti rispondiamo entro un giorno lavorativo.</p>
+      </aside>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  function initCalc() {
+  const root = document.querySelector<HTMLElement>('.a-calc');
+  if (root) {
+    const data = JSON.parse(root.dataset.calc || '{}') as Record<string, { base: number; extras: { id: string; label: string; add: number }[] }>;
+    const extrasBox = document.getElementById('extras')!;
+    const step2 = document.getElementById('extras-step')!;
+    const priceEl = document.getElementById('calc-price')!;
+    const subEl = document.getElementById('calc-sub')!;
+    const listEl = document.getElementById('calc-list')!;
+    const cta = document.getElementById('calc-cta') as HTMLAnchorElement;
+    const eur = (n: number) => n.toLocaleString('it-IT') + ' €';
+
+    const tipo = () => (document.querySelector('input[name=tipo]:checked') as HTMLInputElement).value;
+    const picked = () => Array.from(extrasBox.querySelectorAll<HTMLInputElement>('input:checked')).map((i) => i.value);
+
+    function renderExtras() {
+      const cfg = data[tipo()];
+      step2.hidden = cfg.extras.length === 0;
+      extrasBox.innerHTML = cfg.extras
+        .map((x) => `<label class="a-choice a-choice--check"><input type="checkbox" value="${x.id}" /><span><b>${x.label}</b></span></label>`)
+        .join('');
+    }
+
+    function update() {
+      const t = tipo();
+      const cfg = data[t];
+      const chosen = cfg.extras.filter((x) => picked().includes(x.id));
+      listEl.innerHTML = '';
+      if (t === 'Software su misura') {
+        priceEl.textContent = 'Su preventivo';
+        subEl.textContent = 'Dipende da cosa deve fare. La chiamata di analisi è gratuita.';
+      } else {
+        const total = cfg.base + chosen.reduce((s, x) => s + x.add, 0);
+        priceEl.textContent = 'da ' + eur(total);
+        subEl.textContent = 'Stima indicativa, IVA esclusa.';
+        [`${t === 'E-commerce' ? 'Negozio Shopify' : 'Sito vetrina'} (base ${eur(cfg.base)})`, ...chosen.map((x) => `${x.label} (+${eur(x.add)})`)].forEach((txt) => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          listEl.appendChild(li);
+        });
+      }
+      const note = chosen.length ? 'Extra richiesti: ' + chosen.map((x) => x.label).join(', ') + '.' : '';
+      cta.href = '/contatti/?servizio=' + encodeURIComponent(t) + (note ? '&note=' + encodeURIComponent(note) : '');
+    }
+
+    document.querySelectorAll('input[name=tipo]').forEach((r) => r.addEventListener('change', () => { renderExtras(); update(); }));
+    extrasBox.addEventListener('change', update);
+    renderExtras();
+    update();
+  }
+  }
+  document.addEventListener('astro:page-load', initCalc);
+</script>

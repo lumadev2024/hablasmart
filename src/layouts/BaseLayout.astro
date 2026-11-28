@@ -7,6 +7,7 @@
 import { ViewTransitions } from 'astro:transitions';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import StickyCta from '@/components/StickyCta.astro';
 import '../styles/global.css';
 import '../styles/agency.css';
 
@@ -122,6 +123,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
   </main>
 
   <Footer />
+  <StickyCta />
 
   <!-- Script globale: scroll reveal + hamburger -->
   <script>

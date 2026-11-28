@@ -1,0 +1,118 @@
+---
+interface Props {
+  compact?: boolean;
+  id?: string;
+  defaultService?: string;
+}
+const { compact = false, id = 'lead', defaultService = '' } = Astro.props;
+const services = [
+  ['Sito vetrina', 'Un sito vetrina'],
+  ['E-commerce', 'Un negozio online'],
+  ['Software su misura', 'Un software su misura'],
+  ['Non lo so', 'Non lo so ancora'],
+];
+---
+
+<form class="a-form js-lead" data-compact={compact ? '1' : '0'} novalidate>
+  <div class="a-field">
+    <label for={`${id}-name`}>Nome e cognome</label>
+    <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+  </div>
+  <div class="a-field">
+    <label for={`${id}-email`}>Email</label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="a-field">
+    <label for={`${id}-phone`}>Telefono (facoltativo, per farti richiamare)</label>
+    <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" />
+  </div>
+  <div class="a-field">
+    <label for={`${id}-service`}>Cosa ti serve?</label>
+    <select id={`${id}-service`} name="service">
+      {services.map(([value, label]) => <option value={value} selected={value === defaultService}>{label}</option>)}
+    </select>
+  </div>
+  {!compact && (
+    <>
+      <div class="a-field">
+        <label for={`${id}-situation`}>La tua situazione</label>
+        <select id={`${id}-situation`} name="situation">
+          <option value="">Scegli...</option>
+          <option>Ho un'attività avviata e non ho un sito</option>
+          <option>Ho già un sito, ma non porta clienti</option>
+          <option>Sto per aprire un'attività</option>
+          <option>Ho già un negozio e voglio vendere online</option>
+        </select>
+      </div>
+      <div class="a-field">
+        <label for={`${id}-budget`}>Che budget hai in mente?</label>
+        <select id={`${id}-budget`} name="budget">
+          <option value="">Preferisco deciderlo insieme</option>
+          <option>Meno di 1.000 €</option>
+          <option>Da 1.000 a 2.500 €</option>
+          <option>Da 2.500 a 5.000 €</option>
+          <option>Oltre 5.000 €</option>
+        </select>
+      </div>
+      <div class="a-field">
+        <label for={`${id}-message`}>Parlaci della tua attività</label>
+        <textarea id={`${id}-message`} name="message" required></textarea>
+      </div>
+    </>
+  )}
+  <div class="a-hp" aria-hidden="true">
+    <label for={`${id}-website`}>Non compilare</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <label class="a-consent">
+    <input type="checkbox" name="consent" required />
+    <span>Ho letto l'<a href="/privacy/" class="a-link">informativa privacy</a> e accetto che i miei dati vengano usati per rispondermi.</span>
+  </label>
+  <button type="submit" class="a-btn a-btn--primary a-btn--lg">Chiedi il preventivo gratuito</button>
+  <p class="a-form-note">Ti rispondiamo entro un giorno lavorativo. Gratis, senza impegno.</p>
+  <div class="a-form-msg" role="status" aria-live="polite"></div>
+</form>
+
+<script>
+  function initLeadForms() {
+  document.querySelectorAll<HTMLFormElement>('form.js-lead').forEach((form) => {
+    if (form.dataset.ready) return;
+    form.dataset.ready = '1';
+    const msg = form.querySelector<HTMLElement>('.a-form-msg');
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    const show = (kind: 'ok' | 'err', text: string) => {
+      if (!msg) return;
+      msg.className = 'a-form-msg ' + (kind === 'ok' ? 'is-ok' : 'is-err');
+      msg.textContent = text;
+    };
+    // Precompila dal calcolatore: /contatti/?servizio=...&note=...
+    const params = new URLSearchParams(location.search);
+    const svc = params.get('servizio');
+    const note = params.get('note');
+    if (svc) { const s = form.querySelector<HTMLSelectElement>('select[name=service]'); if (s) s.value = svc; }
+    if (note) { const m = form.querySelector<HTMLTextAreaElement>('textarea[name=message]'); if (m && !m.value) m.value = note; }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/contatto', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('ok', 'Grazie! Abbiamo ricevuto la richiesta e ti rispondiamo entro un giorno lavorativo.');
+      } catch {
+        show('err', 'Qualcosa non ha funzionato. Riprova, oppure scrivici via email.');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+  }
+  document.addEventListener('astro:page-load', initLeadForms);
+</script>

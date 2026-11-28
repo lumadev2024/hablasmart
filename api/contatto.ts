@@ -26,9 +26,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const email = clean(body.email, 200).toLowerCase();
   const phone = clean(body.phone, 40);
   const service = clean(body.service, 60);
-  const message = clean(body.message, 4000);
+  const situation = clean(body.situation, 120);
+  const budget = clean(body.budget, 60);
+  const note = clean(body.message, 4000);
+  // Situazione e budget non hanno colonne dedicate: li aggiungiamo in testa al messaggio.
+  const extras = [situation && `Situazione: ${situation}`, budget && `Budget: ${budget}`].filter(Boolean).join('\n');
+  const message = [extras, note].filter(Boolean).join('\n\n') || '(nessun messaggio)';
 
-  if (!name || !message || !EMAIL_RE.test(email)) {
+  if (!name || !EMAIL_RE.test(email)) {
     return res.status(400).json({ error: 'Dati non validi' });
   }
   if (!body.consent) {

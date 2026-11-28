@@ -1,107 +1,41 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import LeadForm from '@/components/LeadForm.astro';
 import { EMAIL, whatsappLink, hasWhatsapp } from '@/config';
 ---
 
 <BaseLayout
   title="Contatti: chiedi un preventivo gratuito"
-  description="Raccontaci della tua attività. Ti rispondiamo con una proposta chiara. Preventivo gratuito e senza impegno."
+  description="Raccontaci della tua attività. Ti rispondiamo con una proposta chiara entro un giorno lavorativo. Preventivo gratuito e senza impegno."
 >
 
   <section class="a-pagehead">
     <div class="container">
       <h1 class="a-h1">Raccontaci cosa ti serve.</h1>
-      <p class="a-lead">Due righe bastano. Ti rispondiamo con una proposta chiara. Preventivo gratuito e senza impegno.</p>
+      <p class="a-lead">Due minuti per compilare. Ti rispondiamo entro un giorno lavorativo con una proposta chiara. Preventivo gratuito e senza impegno.</p>
     </div>
   </section>
 
   <section class="a-section a-light">
     <div class="container a-contact">
 
-      <form class="a-form" id="contact-form" novalidate>
-        <div class="a-field">
-          <label for="name">Nome e cognome</label>
-          <input id="name" name="name" type="text" autocomplete="name" required />
-        </div>
-        <div class="a-field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="a-field">
-          <label for="phone">Telefono (facoltativo)</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" />
-        </div>
-        <div class="a-field">
-          <label for="service">Cosa ti serve?</label>
-          <select id="service" name="service">
-            <option value="Sito vetrina">Un sito vetrina</option>
-            <option value="E-commerce">Un negozio online</option>
-            <option value="Software su misura">Un software su misura</option>
-            <option value="Non lo so">Non lo so ancora</option>
-          </select>
-        </div>
-        <div class="a-field">
-          <label for="message">Parlaci della tua attività</label>
-          <textarea id="message" name="message" required></textarea>
-        </div>
-        <div class="a-hp" aria-hidden="true">
-          <label for="website">Non compilare</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-        </div>
-        <label class="a-consent">
-          <input type="checkbox" name="consent" required />
-          <span>Ho letto l'<a href="/privacy/" class="a-link">informativa privacy</a> e accetto che i miei dati vengano usati per rispondermi.</span>
-        </label>
-        <button type="submit" class="a-btn a-btn--primary a-btn--lg" id="contact-submit">Invia la richiesta</button>
-        <div class="a-form-msg" id="contact-msg" role="status" aria-live="polite"></div>
-      </form>
+      <LeadForm id="contact" />
 
       <aside class="a-aside">
         <h2 class="a-h3">Preferisci scrivere direttamente?</h2>
         <p>Email: <a class="a-link" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         {hasWhatsapp && <p><a class="a-btn a-btn--line a-btn--sm" href={whatsappLink()} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a></p>}
         <h2 class="a-h3" style="margin-top:1.75rem">Cosa succede dopo</h2>
-        <ul class="a-ticks">
+        <ol class="a-ticks a-ticks--num">
           <li>Leggiamo la tua richiesta</li>
           <li>Ti scriviamo per capire meglio</li>
-          <li>Ti mandiamo un preventivo chiaro</li>
-        </ul>
+          <li>Ti mandiamo un preventivo chiaro, per iscritto</li>
+          <li>Decidi tu. Nessun obbligo</li>
+        </ol>
+        <p class="a-note" style="margin-top:1.25rem">Non sai da dove partire? Prova il <a class="a-link" href="/preventivo/">calcolatore di preventivo</a>.</p>
       </aside>
 
     </div>
   </section>
 
 </BaseLayout>
-
-<script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const msg = document.getElementById('contact-msg') as HTMLElement | null;
-  const btn = document.getElementById('contact-submit') as HTMLButtonElement | null;
-
-  function show(kind: 'ok' | 'err', text: string) {
-    if (!msg) return;
-    msg.className = 'a-form-msg ' + (kind === 'ok' ? 'is-ok' : 'is-err');
-    msg.textContent = text;
-  }
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    const data = Object.fromEntries(new FormData(form).entries());
-    if (btn) btn.disabled = true;
-    try {
-      const res = await fetch('/api/contatto', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      show('ok', 'Grazie! Abbiamo ricevuto la richiesta e ti rispondiamo presto.');
-    } catch {
-      show('err', 'Qualcosa non ha funzionato. Riprova, oppure scrivici via email.');
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  });
-</script>
