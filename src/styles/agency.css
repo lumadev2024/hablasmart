@@ -319,6 +319,30 @@ a { text-underline-offset: 3px; }
 .a-prose th, .a-prose td { text-align: left; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
 .a-prose th { font-family: var(--font-serif); font-size: .9rem; color: var(--ink); }
 
+/* ---------- Fotografie ---------- */
+.a-photo { position: relative; margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--ink-2); }
+.a-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.a-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,36,0) 55%, rgba(10,20,36,.28)); pointer-events: none; }
+.a-dark .a-photo, .a-dark2 .a-photo { border-color: var(--line-dark); }
+.a-photo--wide { aspect-ratio: 16 / 9; }
+.a-photo--std { aspect-ratio: 4 / 3; }
+.a-photo-tag { position: absolute; left: .9rem; bottom: .9rem; z-index: 1; font-size: .78rem; font-weight: 700; letter-spacing: .01em; color: var(--ink); background: var(--cy); padding: .3rem .65rem; border-radius: 4px; }
+.a-visual { display: grid; gap: 1rem; align-content: start; }
+.a-visual .a-aside { padding: 1.25rem 1.5rem; }
+.a-split-photo { margin-top: 2rem; }
+.a-photo--card { aspect-ratio: 16 / 10; border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
+.a-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.a-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; }
+.a-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.a-card:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.a-card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.a-card-body .a-h3 { color: var(--ink); margin: 0 0 .25rem; }
+.a-card-body p { margin: 0 0 .75rem; color: var(--text-2); line-height: 1.55; }
+.a-card-body .a-for { font-size: .88rem; color: #64748b; }
+.a-card-price { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .a-card { transition: none; } .a-card:hover { transform: none; } }
+@media (max-width: 960px) { .a-cards { grid-template-columns: 1fr; } }
+
 /* ---------- Movimento: una sola entrata, rispetta reduced-motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .a-hero-copy > * { animation: a-rise .7s cubic-bezier(.22,1,.36,1) both; }

@@ -22,9 +22,9 @@ import { PROJECTS } from '@/config';
         <article class:list={['a-work', { 'a-work--flip': i % 2 === 1 }]}>
           {p.image
             ? <BrowserFrame src={p.image} label={p.host} alt={p.alt} />
-            : <figure class="a-frame" style="margin:0">
-                <div class="a-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>in arrivo</span></div>
-                <div class="a-work-soon" role="img" aria-label="Anteprima non ancora disponibile">{p.name}</div>
+            : <figure class="a-photo a-photo--wide">
+                <img src="/foto/visita-ottica.webp" alt="Visita oculistica in un negozio di ottica" width="1200" height="800" loading="lazy" />
+                <span class="a-photo-tag">In arrivo</span>
               </figure>}
           <div>
             <h2 class="a-h2" style="font-size:1.75rem">{p.name}</h2>

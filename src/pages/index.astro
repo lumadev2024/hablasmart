@@ -44,40 +44,34 @@ const [giuffre, licciardiello, ottico] = PROJECTS;
         <h2 class="a-h2">Tre cose che facciamo. Tutte per portarti clienti.</h2>
         <p class="a-lead">Parti da quello che ti serve oggi. Se domani ti serve di più, non cambi fornitore.</p>
       </div>
-      <div class="a-rows">
-        <div class="a-row">
-          <div>
+      <div class="a-cards">
+        <a class="a-card" href="/servizi/#vetrina">
+          <figure class="a-photo a-photo--card"><img src="/foto/studio-dentistico.webp" alt="Studio dentistico con poltrona e strumenti" width="1200" height="651" loading="lazy" /></figure>
+          <div class="a-card-body">
             <h3 class="a-h3">Sito vetrina</h3>
             <p class="a-for">Studi, professionisti, negozi, artigiani</p>
+            <p>Ti fa trovare quando cercano quello che fai, e ti fa chiamare.</p>
+            <span class="a-card-price">{PRICES.vetrina}</span>
           </div>
-          <div>
-            <p class="a-what">Il sito che ti fa trovare quando cercano quello che fai, e ti fa chiamare invece di far scorrere oltre.</p>
-            <a class="a-link" href="/servizi/#vetrina">Cosa è incluso</a>
-          </div>
-          <span class="a-price-tag">{PRICES.vetrina}</span>
-        </div>
-        <div class="a-row">
-          <div>
+        </a>
+        <a class="a-card" href="/servizi/#ecommerce">
+          <figure class="a-photo a-photo--card"><img src="/foto/visita-ottica.webp" alt="Visita oculistica in un negozio di ottica" width="1200" height="800" loading="lazy" /></figure>
+          <div class="a-card-body">
             <h3 class="a-h3">E-commerce Shopify</h3>
             <p class="a-for">Negozi che vogliono vendere online</p>
+            <p>Vende anche quando il tuo negozio è chiuso. Semplice da gestire.</p>
+            <span class="a-card-price">{PRICES.ecommerce}</span>
           </div>
-          <div>
-            <p class="a-what">Un negozio online che vende anche quando il tuo è chiuso. Semplice da gestire, sicuro, pronto a crescere.</p>
-            <a class="a-link" href="/servizi/#ecommerce">Cosa è incluso</a>
-          </div>
-          <span class="a-price-tag">{PRICES.ecommerce}</span>
-        </div>
-        <div class="a-row">
-          <div>
+        </a>
+        <a class="a-card" href="/servizi/#software">
+          <figure class="a-photo a-photo--card"><img src="/foto/codice-schermi.webp" alt="Schermi con il codice di un software" width="1200" height="900" loading="lazy" /></figure>
+          <div class="a-card-body">
             <h3 class="a-h3">Software su misura</h3>
             <p class="a-for">Aziende e attività strutturate</p>
+            <p>Gestionali e automazioni. Se perdi ore in lavoro ripetitivo, lo costruiamo noi.</p>
+            <span class="a-card-price">{PRICES.software}</span>
           </div>
-          <div>
-            <p class="a-what">Gestionali, automazioni, collegamenti tra programmi. Se perdi ore in lavoro ripetitivo, lo costruiamo noi.</p>
-            <a class="a-link" href="/servizi/#software">Come funziona</a>
-          </div>
-          <span class="a-price-tag">{PRICES.software}</span>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -88,6 +82,7 @@ const [giuffre, licciardiello, ottico] = PROJECTS;
         <h2 class="a-h2">Un sito fatto bene lavora per te ogni giorno.</h2>
         <p class="a-lead">Quello fatto male ti costa clienti ogni giorno. La differenza è chi lo costruisce.</p>
         <a href="/chi-siamo/" class="a-btn a-btn--line">Chi c'è dietro Habla Smart</a>
+        <figure class="a-photo a-photo--std a-split-photo"><img src="/foto/codice-schermi.webp" alt="Schermi con il codice di un software e un paio di occhiali in primo piano" width="1200" height="900" loading="lazy" /></figure>
       </div>
       <dl class="a-defs">
         <div><dt>Si apre subito</dt><dd>Chi aspetta più di qualche secondo se ne va. Il tuo sito carica veloce, anche col telefono in mano.</dd></div>
@@ -117,9 +112,9 @@ const [giuffre, licciardiello, ottico] = PROJECTS;
           </article>
         ))}
         <article class="a-work">
-          <figure class="a-frame" style="margin:0">
-            <div class="a-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>in arrivo</span></div>
-            <div class="a-work-soon" role="img" aria-label="Anteprima non ancora disponibile">{ottico.name}</div>
+          <figure class="a-photo a-photo--wide">
+            <img src="/foto/visita-ottica.webp" alt="Visita oculistica in un negozio di ottica" width="1200" height="800" loading="lazy" />
+            <span class="a-photo-tag">In arrivo</span>
           </figure>
           <div>
             <h3 class="a-h3" style="font-size:1.5rem">{ottico.name}</h3>
