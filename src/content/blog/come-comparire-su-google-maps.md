@@ -6,7 +6,6 @@ category: "Siti web"
 image: "/blog-img/google-maps.webp"
 imageAlt: "Smartphone con la navigazione di Google Maps acceso in un'auto"
 imageFocus: "center 30%"
-video: "/video/come-comparire-su-google-maps"
 ---
 
 Pensa a come cerchi tu un dentista, un ottico o un idraulico quando ti serve **adesso**. Apri il telefono, scrivi cosa ti serve, guardi i primi tre risultati sulla mappa. Chiami uno di quelli. Gli altri non esistono.

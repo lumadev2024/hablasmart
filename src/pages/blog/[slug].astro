@@ -27,17 +27,9 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
   </section>
   <article class="a-section a-white" style="padding-top:2.5rem">
     <div class="container">
-      {post.data.image && !post.data.video && (
+      {post.data.image && (
         <figure class="a-photo a-photo--wide a-article-photo">
           <img src={post.data.image} alt={post.data.imageAlt ?? ''} width="1200" height="675" style={`object-position:${post.data.imageFocus ?? 'center'}`} />
-        </figure>
-      )}
-      {post.data.video && (
-        <figure class="a-article-video">
-          <video controls playsinline preload="none" poster={`${post.data.video}.webp`} aria-label={`Video riassunto: ${post.data.title}`}>
-            <source src={`${post.data.video}.mp4`} type="video/mp4" />
-          </video>
-          <figcaption>Il concetto in 8 secondi.</figcaption>
         </figure>
       )}
       <div class="a-prose"><Content /></div>

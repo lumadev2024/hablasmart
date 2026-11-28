@@ -16,7 +16,6 @@ const blogCollection = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageFocus: z.string().optional(),
-    video: z.string().optional(),
     draft: z.boolean().optional().default(false),
   }),
 });
