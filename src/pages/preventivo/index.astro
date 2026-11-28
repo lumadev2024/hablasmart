@@ -88,7 +88,7 @@ const CALC = {
     const subEl = document.getElementById('calc-sub')!;
     const listEl = document.getElementById('calc-list')!;
     const cta = document.getElementById('calc-cta') as HTMLAnchorElement;
-    const eur = (n: number) => n.toLocaleString('it-IT') + ' €';
+    const eur = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 
     const tipo = () => (document.querySelector('input[name=tipo]:checked') as HTMLInputElement).value;
     const picked = () => Array.from(extrasBox.querySelectorAll<HTMLInputElement>('input:checked')).map((i) => i.value);
