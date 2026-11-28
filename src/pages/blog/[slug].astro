@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { readingTime } from '@/utils/readingTime';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  pubDate={post.data.pubDate}
+>
+  <article class="a-section" style="padding-top:var(--space-16)">
+    <div class="container">
+      <header class="a-prose" style="margin-bottom:var(--space-8)">
+        <span class="a-tag">{post.data.category}</span>
+        <h1 class="a-h1" style="font-size:clamp(2rem,5vw,3rem)">{post.data.title}</h1>
+        <p class="a-post-meta">{fmt.format(post.data.pubDate)} · {readingTime(post.body)} min di lettura · {post.data.author}</p>
+      </header>
+      <div class="a-prose"><Content /></div>
+      <div class="a-prose" style="margin-top:var(--space-12)">
+        <a href="/blog/" class="btn btn-ghost">← Tutti gli articoli</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { readingTime } from '@/utils/readingTime';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Blog: consigli su siti web, e-commerce e software"
+  description="Consigli pratici per professionisti e negozi: siti web, e-commerce, Google e software su misura, spiegati in modo semplice."
+>
+
+  <section class="a-page-hero">
+    <div class="container">
+      <span class="a-eyebrow">Blog</span>
+      <h1 class="a-h1">Consigli semplici per farti trovare online</h1>
+      <p class="a-lead">Niente paroloni: cose pratiche che puoi usare subito nella tua attività.</p>
+    </div>
+  </section>
+
+  <section class="a-section" style="padding-top:0">
+    <div class="container">
+      {posts.length === 0
+        ? <p>Presto i primi articoli.</p>
+        : <div class="a-grid a-grid--3">
+            {posts.map(post => (
+              <article class="a-card">
+                <span class="a-tag">{post.data.category}</span>
+                <h2 class="a-h3"><a href={`/blog/${post.slug}/`} style="text-decoration:none;color:inherit">{post.data.title}</a></h2>
+                <p>{post.data.description}</p>
+                <p class="a-post-meta">{fmt.format(post.data.pubDate)} · {readingTime(post.body)} min di lettura</p>
+                <a class="a-card-link" href={`/blog/${post.slug}/`}>Leggi →</a>
+              </article>
+            ))}
+          </div>}
+    </div>
+  </section>
+
+</BaseLayout>

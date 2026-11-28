@@ -1,10 +1,11 @@
 ---
 const navLinks = [
-  { href: '/',              label: 'Home',          color: null },
-  { href: '/relazioni/',    label: 'Relazioni',     color: 'relazioni' },
-  { href: '/gruppi/',       label: 'Gruppi',        color: 'gruppi' },
-  { href: '/ia-relazioni/', label: 'IA & Relazioni',color: 'ia' },
-  { href: '/chi-sono/',     label: 'Chi sono',      color: null },
+  { href: '/',            label: 'Home',      color: null },
+  { href: '/servizi/',    label: 'Servizi',   color: null },
+  { href: '/lavori/',     label: 'Lavori',    color: null },
+  { href: '/prezzi/',     label: 'Prezzi',    color: null },
+  { href: '/chi-siamo/',  label: 'Chi siamo', color: null },
+  { href: '/blog/',       label: 'Blog',      color: null },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -41,9 +42,8 @@ function isActive(href: string) {
     </nav>
 
     <!-- CTA -->
-    <a href="/#newsletter" class="btn btn-primary header-cta"
-       aria-label="Iscriviti alla newsletter">
-      Iscriviti
+    <a href="/contatti/" class="btn btn-primary header-cta">
+      Chiedi un preventivo
     </a>
 
     <!-- Hamburger -->
@@ -74,8 +74,8 @@ function isActive(href: string) {
         </li>
       ))}
       <li>
-        <a href="/#newsletter" class="btn btn-primary mobile-cta">
-          Iscriviti gratis
+        <a href="/contatti/" class="btn btn-primary mobile-cta">
+          Chiedi un preventivo
         </a>
       </li>
     </ul>

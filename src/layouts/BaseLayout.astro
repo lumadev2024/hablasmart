@@ -8,6 +8,7 @@ import { ViewTransitions } from 'astro:transitions';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import '../styles/global.css';
+import '../styles/agency.css';
 
 interface Props {
   title?: string;
@@ -20,17 +21,27 @@ interface Props {
 
 const {
   title,
-  description = 'Blog italiano su comunicazione comportamentale, psicologia della persuasione, marketing e AI applicata ai contenuti.',
+  description = 'Habla Smart: siti web, e-commerce Shopify e software su misura per professionisti e attività locali. Veloci, chiari, pensati per portarti clienti.',
   ogImage = '/og-image.jpg',
   ogType = 'website',
   pubDate,
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
 } = Astro.props;
 
-const siteName  = 'HablaSmart';
+const siteName  = 'Habla Smart';
 const siteTitle = title
   ? `${title} — ${siteName}`
-  : `${siteName} – Comunicazione, Persuasione e AI per Menti Curiose`;
+  : `${siteName} – Siti web, e-commerce e software su misura`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Habla Smart',
+  url: 'https://hablasmart.it',
+  email: 'info@hablasmart.it',
+  description: 'Web agency: siti web, e-commerce Shopify e software su misura per professionisti e attività locali.',
+  areaServed: 'IT',
+};
 
 const ogImageURL = new URL(ogImage, Astro.site).href;
 ---
@@ -72,6 +83,8 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
   <meta name="twitter:title"       content={siteTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image"       content={ogImageURL} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <ViewTransitions />
 

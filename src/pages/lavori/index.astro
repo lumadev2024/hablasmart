@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PROJECTS } from '@/config';
+---
+
+<BaseLayout
+  title="Lavori: siti e e-commerce già online"
+  description="I progetti di Habla Smart: siti vetrina per studi dentistici e nutrizionisti, e-commerce per negozi di ottica."
+>
+
+  <section class="a-page-hero">
+    <div class="container">
+      <span class="a-eyebrow">Lavori</span>
+      <h1 class="a-h1">Siti veri, di clienti veri</h1>
+      <p class="a-lead">Clicca e guarda come funzionano. Sono online, puoi provarli tu stesso dal telefono.</p>
+    </div>
+  </section>
+
+  <section class="a-section" style="padding-top:0">
+    <div class="container">
+      <div class="a-grid a-grid--2">
+        {PROJECTS.map(p => (
+          <article class="a-card a-work">
+            <div class:list={['a-work-visual', { 'a-work-visual--soon': !p.url }]}>{p.name}</div>
+            <div class="a-work-body">
+              <span class:list={['a-tag', { 'a-tag--soon': !p.url }]}>{p.url ? p.type : `${p.type} · in arrivo`}</span>
+              <h2 class="a-h3">{p.name}</h2>
+              <p class="a-work-who">{p.who}</p>
+              <p>{p.text}</p>
+              {p.url && <a class="btn btn-outline" href={p.url} target="_blank" rel="noopener noreferrer">Visita il sito →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-cta a-section--tint">
+    <div class="container">
+      <h2 class="a-h2">Vuoi un sito così per la tua attività?</h2>
+      <p class="a-lead">Raccontaci cosa fai. Ti rispondiamo con una proposta chiara.</p>
+      <div class="a-actions"><a href="/contatti/" class="btn btn-primary btn-lg">Chiedi un preventivo gratuito</a></div>
+    </div>
+  </section>
+
+</BaseLayout>
