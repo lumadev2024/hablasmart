@@ -1,127 +1,157 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrowserFrame from '@/components/BrowserFrame.astro';
 import { PRICES, PROJECTS, whatsappLink, hasWhatsapp } from '@/config';
+
+const [giuffre, licciardiello, ottico] = PROJECTS;
 ---
 
 <BaseLayout>
 
   <section class="a-hero">
-    <div class="container">
-      <span class="a-eyebrow">Web agency per professionisti e attività locali</span>
-      <h1 class="a-h1">Ti facciamo <span class="a-accent">trovare</span>.<br />Ti facciamo <span class="a-accent">scrivere</span>.</h1>
-      <p class="a-hero-sub">
-        Siti web e negozi online veloci, chiari, pensati per una cosa sola: portarti clienti.
-        E se ti serve qualcosa di più grande, il software su misura lo costruiamo noi.
-      </p>
-      <div class="a-actions">
-        <a href="/contatti/" class="btn btn-primary btn-lg">Chiedi un preventivo gratuito</a>
-        {hasWhatsapp && <a href={whatsappLink()} class="btn btn-outline btn-lg">Scrivici su WhatsApp</a>}
-        <a href="/lavori/" class="btn btn-ghost btn-lg">Guarda i lavori</a>
+    <div class="container a-hero-grid">
+      <div class="a-hero-copy">
+        <h1 class="a-h1">Ti facciamo <span class="a-cy">trovare</span>.<br />Ti facciamo <span class="a-cy">scrivere</span>.</h1>
+        <p class="a-hero-sub">
+          Se i clienti non ti trovano su Google, chiamano il tuo concorrente. Costruiamo siti e negozi online che ti fanno trovare, ti fanno scegliere e ti fanno contattare.
+        </p>
+        <div class="a-actions">
+          <a href="/contatti/" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
+          {hasWhatsapp && <a href={whatsappLink()} class="a-btn a-btn--line a-btn--lg">Scrivici su WhatsApp</a>}
+          <a href="/lavori/" class="a-btn a-btn--line a-btn--lg">Guarda i lavori</a>
+        </div>
+        <p class="a-hero-note">Sito vetrina da 600 €. Preventivo gratuito, senza impegno.</p>
+      </div>
+      <div class="a-frames">
+        <BrowserFrame src={giuffre.image} label={giuffre.host} alt={giuffre.alt} eager />
+        <BrowserFrame src={licciardiello.image} label={licciardiello.host} alt={licciardiello.alt} eager />
       </div>
     </div>
   </section>
 
-  <div class="a-proof">
-    <div class="container a-proof-grid">
-      <div class="a-proof-item"><strong>12 anni di software</strong><span>Dietro ogni sito c'è un ingegnere, non un template.</span></div>
-      <div class="a-proof-item"><strong>Siti già online</strong><span>Per studi dentistici, nutrizionisti, negozi.</span></div>
-      <div class="a-proof-item"><strong>Prezzi chiari</strong><span>Sai quanto spendi prima di iniziare.</span></div>
+  <div class="a-clients">
+    <div class="container a-clients-row">
+      <span class="a-clients-label">Già online per</span>
+      <strong>Studio Dentistico Giuffrè</strong>
+      <strong>Dott. Licciardiello, nutrizionista sportivo</strong>
+      <span>E-commerce di ottica in arrivo</span>
     </div>
   </div>
 
-  <section class="a-section">
+  <section class="a-section a-light">
     <div class="container">
       <div class="a-head">
-        <span class="a-eyebrow">Cosa facciamo</span>
-        <h2 class="a-h2">Tre modi per far crescere la tua attività</h2>
-        <p class="a-lead">Parti da quello che ti serve oggi. Se domani ti serve altro, non devi cambiare fornitore.</p>
+        <h2 class="a-h2">Tre cose che facciamo. Tutte per portarti clienti.</h2>
+        <p class="a-lead">Parti da quello che ti serve oggi. Se domani ti serve di più, non cambi fornitore.</p>
       </div>
-      <div class="a-grid a-grid--3">
-        <article class="a-card">
-          <div class="a-icon" aria-hidden="true">🌐</div>
-          <h3 class="a-h3">Sito vetrina</h3>
-          <p>Il tuo studio, negozio o attività su Google, con un sito che spiega cosa fai e invita a prenotare o scrivere.</p>
-          <div class="a-card-price">{PRICES.vetrina}</div>
-          <a class="a-card-link" href="/servizi/#vetrina">Scopri di più →</a>
-        </article>
-        <article class="a-card">
-          <div class="a-icon" aria-hidden="true">🛒</div>
-          <h3 class="a-h3">E-commerce Shopify</h3>
-          <p>Vendi online con un negozio facile da gestire: prodotti, pagamenti, spedizioni. Ti spieghiamo come usarlo.</p>
-          <div class="a-card-price">{PRICES.ecommerce}</div>
-          <a class="a-card-link" href="/servizi/#ecommerce">Scopri di più →</a>
-        </article>
-        <article class="a-card">
-          <div class="a-icon" aria-hidden="true">⚙️</div>
-          <h3 class="a-h3">Software su misura</h3>
-          <p>Hai un problema che nessun programma già pronto risolve? Lo analizziamo e costruiamo la soluzione giusta per te.</p>
-          <div class="a-card-price">{PRICES.software}</div>
-          <a class="a-card-link" href="/servizi/#software">Scopri di più →</a>
-        </article>
+      <div class="a-rows">
+        <div class="a-row">
+          <div>
+            <h3 class="a-h3">Sito vetrina</h3>
+            <p class="a-for">Studi, professionisti, negozi, artigiani</p>
+          </div>
+          <div>
+            <p class="a-what">Il sito che ti fa trovare quando cercano quello che fai, e ti fa chiamare invece di far scorrere oltre.</p>
+            <a class="a-link" href="/servizi/#vetrina">Cosa è incluso</a>
+          </div>
+          <span class="a-price-tag">{PRICES.vetrina}</span>
+        </div>
+        <div class="a-row">
+          <div>
+            <h3 class="a-h3">E-commerce Shopify</h3>
+            <p class="a-for">Negozi che vogliono vendere online</p>
+          </div>
+          <div>
+            <p class="a-what">Un negozio online che vende anche quando il tuo è chiuso. Semplice da gestire, sicuro, pronto a crescere.</p>
+            <a class="a-link" href="/servizi/#ecommerce">Cosa è incluso</a>
+          </div>
+          <span class="a-price-tag">{PRICES.ecommerce}</span>
+        </div>
+        <div class="a-row">
+          <div>
+            <h3 class="a-h3">Software su misura</h3>
+            <p class="a-for">Aziende e attività strutturate</p>
+          </div>
+          <div>
+            <p class="a-what">Gestionali, automazioni, collegamenti tra programmi. Se perdi ore in lavoro ripetitivo, lo costruiamo noi.</p>
+            <a class="a-link" href="/servizi/#software">Come funziona</a>
+          </div>
+          <span class="a-price-tag">{PRICES.software}</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="a-section a-section--dark">
-    <div class="container">
-      <div class="a-head">
-        <span class="a-eyebrow">Perché Habla Smart</span>
-        <h2 class="a-h2">Un sito fatto bene si vede. E si trova.</h2>
+  <section class="a-section a-dark2">
+    <div class="container a-split">
+      <div>
+        <h2 class="a-h2">Un sito fatto bene lavora per te ogni giorno.</h2>
+        <p class="a-lead">Quello fatto male ti costa clienti ogni giorno. La differenza è chi lo costruisce.</p>
+        <a href="/chi-siamo/" class="a-btn a-btn--line">Chi c'è dietro Habla Smart</a>
       </div>
-      <div class="a-why">
-        <div class="a-why-item"><span class="a-why-num">1</span><div><h3>Veloce da aprire</h3><p>Le persone non aspettano. Il tuo sito si apre subito, anche col telefono in mano.</p></div></div>
-        <div class="a-why-item"><span class="a-why-num">2</span><div><h3>Ti trovano su Google</h3><p>Lo costruiamo perché chi cerca quello che fai, nella tua zona, arrivi da te.</p></div></div>
-        <div class="a-why-item"><span class="a-why-num">3</span><div><h3>Parli con chi lo costruisce</h3><p>Nessun intermediario. Spieghi il tuo problema alla persona che lo risolve.</p></div></div>
-        <div class="a-why-item"><span class="a-why-num">4</span><div><h3>Cresce con te</h3><p>Oggi un sito. Domani un negozio online, un gestionale, un'automazione. Sempre con lo stesso riferimento.</p></div></div>
-      </div>
+      <dl class="a-defs">
+        <div><dt>Si apre subito</dt><dd>Chi aspetta più di qualche secondo se ne va. Il tuo sito carica veloce, anche col telefono in mano.</dd></div>
+        <div><dt>Ti trovano su Google</dt><dd>Lo costruiamo perché chi cerca quello che fai, nella tua zona, arrivi da te.</dd></div>
+        <div><dt>Parli con chi lo costruisce</dt><dd>Nessun intermediario. Spieghi il problema alla persona che lo risolve, un ingegnere con 12 anni di software alle spalle.</dd></div>
+        <div><dt>Cresce con te</dt><dd>Oggi un sito. Domani un negozio online o un gestionale. Sempre lo stesso referente.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="a-section">
+  <section class="a-section a-white">
     <div class="container">
       <div class="a-head">
-        <span class="a-eyebrow">Lavori</span>
-        <h2 class="a-h2">Siti che lavorano per i nostri clienti</h2>
+        <h2 class="a-h2">Siti veri, di clienti veri.</h2>
+        <p class="a-lead">Aprili dal telefono e giudica tu.</p>
       </div>
-      <div class="a-grid a-grid--3">
-        {PROJECTS.map(p => (
-          <article class="a-card a-work">
-            <div class:list={['a-work-visual', { 'a-work-visual--soon': !p.url }]}>{p.name}</div>
-            <div class="a-work-body">
-              <span class:list={['a-tag', { 'a-tag--soon': !p.url }]}>{p.url ? p.type : `${p.type} · in arrivo`}</span>
-              <p class="a-work-who">{p.who}</p>
+      <div>
+        {[giuffre, licciardiello].map((p, i) => (
+          <article class:list={['a-work', { 'a-work--flip': i % 2 === 1 }]}>
+            <BrowserFrame src={p.image} label={p.host} alt={p.alt} />
+            <div>
+              <h3 class="a-h3" style="font-size:1.5rem">{p.name}</h3>
+              <p class="a-work-meta">{p.type} · {p.who}</p>
               <p>{p.text}</p>
-              {p.url && <a class="a-card-link" href={p.url} target="_blank" rel="noopener noreferrer">Visita {p.host} →</a>}
+              <a class="a-link" href={p.url} target="_blank" rel="noopener noreferrer">Visita {p.host}</a>
             </div>
           </article>
         ))}
+        <article class="a-work">
+          <figure class="a-frame" style="margin:0">
+            <div class="a-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>in arrivo</span></div>
+            <div class="a-work-soon" role="img" aria-label="Anteprima non ancora disponibile">{ottico.name}</div>
+          </figure>
+          <div>
+            <h3 class="a-h3" style="font-size:1.5rem">{ottico.name}</h3>
+            <p class="a-work-meta">{ottico.type} · {ottico.who} · in arrivo</p>
+            <p>{ottico.text}</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="a-section a-section--tint">
+  <section class="a-section a-dark" style="padding-bottom:clamp(2.5rem, 5vw, 4rem)">
     <div class="container">
       <div class="a-head">
-        <span class="a-eyebrow">Come lavoriamo</span>
         <h2 class="a-h2">Quattro passi. Zero sorprese.</h2>
       </div>
       <div class="a-steps">
-        <div class="a-step"><h3>Ci parliamo</h3><p>Una chiamata o un messaggio: capiamo la tua attività e cosa ti serve.</p></div>
-        <div class="a-step"><h3>Preventivo chiaro</h3><p>Ti diciamo cosa facciamo, in quanto tempo e quanto costa. Prima di iniziare.</p></div>
-        <div class="a-step"><h3>Costruiamo</h3><p>Ti mostriamo l'anteprima mentre lavoriamo. Correggiamo insieme.</p></div>
-        <div class="a-step"><h3>Online e assistenza</h3><p>Pubblichiamo e restiamo a disposizione per modifiche e dubbi.</p></div>
+        <div class="a-step"><h3 class="a-h3">Ci parliamo</h3><p>Una chiamata o un messaggio: capiamo la tua attività e cosa ti serve.</p></div>
+        <div class="a-step"><h3 class="a-h3">Preventivo chiaro</h3><p>Cosa facciamo, in quanto tempo, quanto costa. Per iscritto, prima di iniziare.</p></div>
+        <div class="a-step"><h3 class="a-h3">Costruiamo</h3><p>Ti mostriamo l'anteprima mentre lavoriamo. Correggiamo insieme.</p></div>
+        <div class="a-step"><h3 class="a-h3">Online e assistenza</h3><p>Pubblichiamo e restiamo a disposizione per modifiche e dubbi.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="a-section a-cta">
-    <div class="container">
-      <h2 class="a-h2">Parliamo del tuo progetto?</h2>
-      <p class="a-lead">Raccontaci cosa fai e cosa vorresti ottenere. Il preventivo è gratuito e senza impegno.</p>
-      <div class="a-actions">
-        <a href="/contatti/" class="btn btn-primary btn-lg">Chiedi un preventivo gratuito</a>
-        <a href="/prezzi/" class="btn btn-ghost btn-lg">Vedi i prezzi</a>
+  <section class="a-section a-cta a-dark2">
+    <div class="container a-cta-inner">
+      <div>
+        <h2 class="a-h2">Il tuo concorrente ha già un sito che lavora per lui.</h2>
+        <p class="a-lead">Raccontaci la tua attività. Il preventivo è gratuito e senza impegno.</p>
       </div>
+      <a href="/contatti/" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
     </div>
   </section>
 

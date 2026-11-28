@@ -5,96 +5,91 @@ import { PRICES } from '@/config';
 
 <BaseLayout
   title="Servizi: siti web, e-commerce e software su misura"
-  description="Siti vetrina, e-commerce Shopify e software su misura per professionisti e attività locali. Scopri cosa facciamo e cosa è incluso."
+  description="Siti vetrina, e-commerce Shopify e software su misura per professionisti e attività locali. Cosa è incluso e quanto costa."
 >
 
-  <section class="a-page-hero">
+  <section class="a-pagehead">
     <div class="container">
-      <span class="a-eyebrow">Servizi</span>
-      <h1 class="a-h1">Quello che ti serve per farti trovare e farti scegliere</h1>
+      <h1 class="a-h1">Tutto quello che serve per farti trovare e farti scegliere.</h1>
       <p class="a-lead">Tre servizi, un solo obiettivo: più clienti per la tua attività.</p>
     </div>
   </section>
 
-  <section class="a-section" id="vetrina" style="padding-top:0">
-    <div class="container a-contact">
-      <div>
-        <span class="a-eyebrow">Sito vetrina</span>
-        <h2 class="a-h2">Il sito che ti presenta bene e ti fa chiamare</h2>
-        <p class="a-lead">Per studi, professionisti, negozi e artigiani. Chi ti cerca su Google trova subito chi sei, cosa fai e come contattarti.</p>
-        <ul class="a-list">
-          <li>Sito di più pagine (servizi, chi sei, sedi, contatti)</li>
-          <li>Perfetto sul telefono, dove ti cercano quasi tutti</li>
-          <li>Pulsante per scriverti o chiamarti sempre visibile</li>
-          <li>Impostato per comparire su Google nella tua zona</li>
-          <li>Modulo contatti e collegamento alla tua scheda Google</li>
-        </ul>
-        <div class="a-card-price">{PRICES.vetrina}</div>
-      </div>
-      <aside class="a-aside">
-        <h3 class="a-h3">Ideale per</h3>
-        <p>Dentisti, nutrizionisti, medici, avvocati, parrucchieri, ristoranti, officine, studi professionali.</p>
-        <a href="/lavori/" class="btn btn-outline">Guarda i siti già fatti</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="a-section a-section--tint" id="ecommerce">
-    <div class="container a-contact">
-      <div>
-        <span class="a-eyebrow">E-commerce con Shopify</span>
-        <h2 class="a-h2">Vendi online anche quando il negozio è chiuso</h2>
-        <p class="a-lead">Un negozio online completo, costruito su Shopify: la piattaforma più usata al mondo per vendere online. Semplice da gestire, sicuro, pronto a crescere.</p>
-        <ul class="a-list">
-          <li>Negozio personalizzato con il tuo marchio</li>
-          <li>Catalogo prodotti, pagamenti e spedizioni configurati</li>
-          <li>Pensato per far comprare dal telefono</li>
-          <li>Ti insegniamo a gestire prodotti e ordini</li>
-          <li>Assistenza dopo la messa online</li>
-        </ul>
-        <div class="a-card-price">{PRICES.ecommerce}</div>
-      </div>
-      <aside class="a-aside">
-        <h3 class="a-h3">Ideale per</h3>
-        <p>Negozi che vogliono vendere anche online: ottiche, abbigliamento, prodotti locali, artigianato.</p>
-        <a href="/lavori/" class="btn btn-outline">Guarda l'e-commerce di ottica</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="a-section" id="software">
-    <div class="container a-contact">
-      <div>
-        <span class="a-eyebrow">Software su misura</span>
-        <h2 class="a-h2">Quando un programma già pronto non basta</h2>
-        <p class="a-lead">Gestionali, automazioni, collegamenti tra programmi, portali per i tuoi clienti. Se perdi tempo in lavoro ripetitivo o i tuoi strumenti non si parlano tra loro, possiamo costruire la soluzione giusta.</p>
-        <ul class="a-list">
-          <li>Analisi del problema, parlando la tua lingua</li>
-          <li>Software costruito sulle tue esigenze, non il contrario</li>
-          <li>Collegamenti con i programmi che usi già</li>
-          <li>Sicurezza e affidabilità da software professionale</li>
-          <li>Assistenza e aggiornamenti nel tempo</li>
-        </ul>
-        <div class="a-card-price">{PRICES.software}</div>
-        <p class="a-note">Ogni progetto parte da una chiamata di analisi gratuita.</p>
-      </div>
-      <aside class="a-aside">
-        <h3 class="a-h3">Dietro c'è esperienza vera</h3>
-        <p>12 anni a costruire software per grandi aziende, anche in ambito finanziario, dove un errore costa caro. Lo stesso metodo lo portiamo nei progetti per te.</p>
-        <p><small>Per chi vuole il dettaglio: Java, Spring Boot, Hibernate, SQL, Docker, Kubernetes, OpenShift, Jenkins, Maven.</small></p>
-        <a href="/contatti/" class="btn btn-primary">Raccontaci il problema</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="a-section a-section--tint" id="assistenza">
+  <section class="a-white">
     <div class="container">
-      <div class="a-head">
-        <span class="a-eyebrow">Assistenza</span>
-        <h2 class="a-h2">Dopo la messa online, non ti lasciamo solo</h2>
-        <p class="a-lead">Modifiche, aggiornamenti, piccoli interventi e controlli. Facoltativa, {PRICES.assistenza}.</p>
+
+      <div class="a-block" id="vetrina">
+        <div>
+          <h2 class="a-h2">Sito vetrina</h2>
+          <p class="a-lead">Chi ti cerca su Google trova subito chi sei, cosa fai e come contattarti. Niente giri: il sito deve far suonare il telefono.</p>
+          <ul class="a-ticks">
+            <li>Sito di più pagine: servizi, chi sei, sedi, contatti</li>
+            <li>Perfetto sul telefono, dove ti cercano quasi tutti</li>
+            <li>Pulsante per scriverti o chiamarti sempre a portata di dito</li>
+            <li>Impostato per comparire su Google nella tua zona</li>
+            <li>Modulo contatti e collegamento alla tua scheda Google</li>
+          </ul>
+          <p class="a-price-tag">{PRICES.vetrina}</p>
+        </div>
+        <aside class="a-aside">
+          <h3 class="a-h3">Ideale per</h3>
+          <p>Dentisti, nutrizionisti, medici, avvocati, parrucchieri, ristoranti, officine, studi professionali.</p>
+          <a href="/lavori/" class="a-btn a-btn--line a-btn--sm">Guarda i siti già fatti</a>
+        </aside>
       </div>
-      <a href="/contatti/" class="btn btn-primary btn-lg">Chiedi un preventivo gratuito</a>
+
+      <div class="a-block" id="ecommerce">
+        <div>
+          <h2 class="a-h2">E-commerce con Shopify</h2>
+          <p class="a-lead">Vendi online anche quando il negozio è chiuso. Costruito su Shopify, la piattaforma più usata al mondo per vendere online: semplice da gestire, sicura, pronta a crescere.</p>
+          <ul class="a-ticks">
+            <li>Negozio personalizzato con il tuo marchio</li>
+            <li>Catalogo, pagamenti e spedizioni configurati</li>
+            <li>Pensato per far comprare dal telefono</li>
+            <li>Ti insegniamo a gestire prodotti e ordini</li>
+            <li>Assistenza dopo la messa online</li>
+          </ul>
+          <p class="a-price-tag">{PRICES.ecommerce}</p>
+        </div>
+        <aside class="a-aside">
+          <h3 class="a-h3">Ideale per</h3>
+          <p>Negozi che vogliono vendere anche online: ottiche, abbigliamento, prodotti locali, artigianato.</p>
+          <a href="/lavori/" class="a-btn a-btn--line a-btn--sm">Guarda l'e-commerce di ottica</a>
+        </aside>
+      </div>
+
+      <div class="a-block" id="software">
+        <div>
+          <h2 class="a-h2">Software su misura</h2>
+          <p class="a-lead">Quando un programma già pronto non basta. Gestionali, automazioni, collegamenti tra programmi, portali per i tuoi clienti. Se perdi ore in lavoro ripetitivo, o i tuoi strumenti non si parlano, costruiamo la soluzione giusta.</p>
+          <ul class="a-ticks">
+            <li>Analisi del problema, parlando la tua lingua</li>
+            <li>Software costruito sulle tue esigenze, non il contrario</li>
+            <li>Collegamento con i programmi che usi già</li>
+            <li>Sicurezza e affidabilità da software professionale</li>
+            <li>Assistenza e aggiornamenti nel tempo</li>
+          </ul>
+          <p class="a-price-tag">{PRICES.software}</p>
+          <p class="a-note">Si parte da una chiamata di analisi gratuita.</p>
+        </div>
+        <aside class="a-aside">
+          <h3 class="a-h3">Dietro c'è esperienza vera</h3>
+          <p>12 anni a costruire software per grandi aziende, anche in ambito finanziario, dove un errore costa caro. Lo stesso metodo lo portiamo nei progetti per te.</p>
+          <p style="font-size:.9rem">Per chi vuole il dettaglio: Java, Spring Boot, Hibernate, SQL, Docker, Kubernetes, OpenShift, Jenkins, Maven.</p>
+          <a href="/contatti/" class="a-btn a-btn--primary a-btn--sm">Raccontaci il problema</a>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="a-section a-light" id="assistenza">
+    <div class="container a-cta-inner">
+      <div>
+        <h2 class="a-h2">Dopo la messa online non ti lasciamo solo.</h2>
+        <p class="a-lead">Modifiche, aggiornamenti, controlli. Assistenza facoltativa, {PRICES.assistenza}.</p>
+      </div>
+      <a href="/contatti/" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
     </div>
   </section>
 

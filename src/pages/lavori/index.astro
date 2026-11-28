@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrowserFrame from '@/components/BrowserFrame.astro';
 import { PROJECTS } from '@/config';
 ---
 
@@ -8,38 +9,41 @@ import { PROJECTS } from '@/config';
   description="I progetti di Habla Smart: siti vetrina per studi dentistici e nutrizionisti, e-commerce per negozi di ottica."
 >
 
-  <section class="a-page-hero">
+  <section class="a-pagehead">
     <div class="container">
-      <span class="a-eyebrow">Lavori</span>
-      <h1 class="a-h1">Siti veri, di clienti veri</h1>
-      <p class="a-lead">Clicca e guarda come funzionano. Sono online, puoi provarli tu stesso dal telefono.</p>
+      <h1 class="a-h1">Siti veri, di clienti veri.</h1>
+      <p class="a-lead">Sono online. Aprili dal telefono e giudica tu come funzionano.</p>
     </div>
   </section>
 
-  <section class="a-section" style="padding-top:0">
+  <section class="a-section a-white" style="padding-top:2rem">
     <div class="container">
-      <div class="a-grid a-grid--2">
-        {PROJECTS.map(p => (
-          <article class="a-card a-work">
-            <div class:list={['a-work-visual', { 'a-work-visual--soon': !p.url }]}>{p.name}</div>
-            <div class="a-work-body">
-              <span class:list={['a-tag', { 'a-tag--soon': !p.url }]}>{p.url ? p.type : `${p.type} · in arrivo`}</span>
-              <h2 class="a-h3">{p.name}</h2>
-              <p class="a-work-who">{p.who}</p>
-              <p>{p.text}</p>
-              {p.url && <a class="btn btn-outline" href={p.url} target="_blank" rel="noopener noreferrer">Visita il sito →</a>}
-            </div>
-          </article>
-        ))}
+      {PROJECTS.map((p, i) => (
+        <article class:list={['a-work', { 'a-work--flip': i % 2 === 1 }]}>
+          {p.image
+            ? <BrowserFrame src={p.image} label={p.host} alt={p.alt} />
+            : <figure class="a-frame" style="margin:0">
+                <div class="a-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>in arrivo</span></div>
+                <div class="a-work-soon" role="img" aria-label="Anteprima non ancora disponibile">{p.name}</div>
+              </figure>}
+          <div>
+            <h2 class="a-h2" style="font-size:1.75rem">{p.name}</h2>
+            <p class="a-work-meta">{p.type} · {p.who}{p.url ? '' : ' · in arrivo'}</p>
+            <p>{p.text}</p>
+            {p.url && <a class="a-btn a-btn--line a-btn--sm" href={p.url} target="_blank" rel="noopener noreferrer">Visita il sito</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="a-section a-cta a-dark2">
+    <div class="container a-cta-inner">
+      <div>
+        <h2 class="a-h2">Vuoi un sito così per la tua attività?</h2>
+        <p class="a-lead">Raccontaci cosa fai. Ti rispondiamo con una proposta chiara.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="a-section a-cta a-section--tint">
-    <div class="container">
-      <h2 class="a-h2">Vuoi un sito così per la tua attività?</h2>
-      <p class="a-lead">Raccontaci cosa fai. Ti rispondiamo con una proposta chiara.</p>
-      <div class="a-actions"><a href="/contatti/" class="btn btn-primary btn-lg">Chiedi un preventivo gratuito</a></div>
+      <a href="/contatti/" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
     </div>
   </section>
 

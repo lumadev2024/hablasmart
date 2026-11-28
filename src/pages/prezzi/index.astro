@@ -7,71 +7,67 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   description="Prezzi di partenza chiari per sito vetrina, e-commerce Shopify e software su misura. Preventivo gratuito e senza impegno."
 >
 
-  <section class="a-page-hero">
+  <section class="a-pagehead">
     <div class="container">
-      <span class="a-eyebrow">Prezzi</span>
-      <h1 class="a-h1">Sai quanto spendi, prima di iniziare</h1>
-      <p class="a-lead">Questi sono i prezzi di partenza. Il preventivo finale dipende da cosa ti serve, e te lo diciamo prima, per iscritto.</p>
+      <h1 class="a-h1">Sai quanto spendi prima di iniziare.</h1>
+      <p class="a-lead">Prezzi di partenza chiari. Il preventivo finale dipende da cosa ti serve, e te lo diciamo per iscritto, prima.</p>
     </div>
   </section>
 
-  <section class="a-section" style="padding-top:0">
+  <section class="a-section a-light">
     <div class="container">
-      <div class="a-grid a-grid--3">
-        <article class="a-card a-price-card a-price-card--hot">
-          <span class="a-tag">Il più richiesto</span>
-          <h2 class="a-h3">Sito vetrina</h2>
-          <div class="a-price"><small>da</small> 600 €</div>
-          <ul class="a-list">
+      <div class="a-plans">
+        <article class="a-plan a-plan--main">
+          <h2>Sito vetrina</h2>
+          <p class="a-plan-price"><small>da</small>600 €</p>
+          <ul>
             <li>Fino a circa 6 pagine</li>
             <li>Perfetto su telefono e computer</li>
             <li>Impostato per Google</li>
-            <li>Pulsante WhatsApp / chiamata</li>
+            <li>Pulsante WhatsApp o chiamata</li>
             <li>Modulo contatti</li>
           </ul>
-          <a href="/contatti/" class="btn btn-primary">Chiedi un preventivo</a>
+          <a href="/contatti/" class="a-btn a-btn--primary">Chiedi un preventivo</a>
         </article>
-        <article class="a-card a-price-card">
-          <h2 class="a-h3">E-commerce Shopify</h2>
-          <div class="a-price"><small>da</small> 1.800 €</div>
-          <ul class="a-list">
+        <article class="a-plan">
+          <h2>E-commerce Shopify</h2>
+          <p class="a-plan-price"><small>da</small>1.800 €</p>
+          <ul>
             <li>Negozio con il tuo marchio</li>
             <li>Prodotti, pagamenti, spedizioni</li>
             <li>Pensato per comprare da telefono</li>
             <li>Formazione all'uso</li>
             <li>Assistenza dopo la messa online</li>
           </ul>
-          <a href="/contatti/" class="btn btn-outline">Chiedi un preventivo</a>
+          <a href="/contatti/" class="a-btn a-btn--primary">Chiedi un preventivo</a>
         </article>
-        <article class="a-card a-price-card">
-          <h2 class="a-h3">Software su misura</h2>
-          <div class="a-price">Su preventivo</div>
-          <ul class="a-list">
+        <article class="a-plan">
+          <h2>Software su misura</h2>
+          <p class="a-plan-price">Su preventivo</p>
+          <ul>
             <li>Chiamata di analisi gratuita</li>
-            <li>Proposta chiara con tempi e costi</li>
+            <li>Proposta con tempi e costi chiari</li>
             <li>Gestionali, automazioni, portali</li>
             <li>Collegamento ai tuoi programmi</li>
             <li>Assistenza nel tempo</li>
           </ul>
-          <a href="/contatti/" class="btn btn-outline">Raccontaci il problema</a>
+          <a href="/contatti/" class="a-btn a-btn--primary">Raccontaci il problema</a>
         </article>
       </div>
-      <p class="a-note">
-        Assistenza facoltativa: da 29 €/mese. Dominio e hosting, se non li hai già, sono a parte. I prezzi sono "da": più pagine o funzioni speciali cambiano il preventivo.
-      </p>
+      <p class="a-note">Assistenza facoltativa da 29 €/mese. Dominio e hosting, se non li hai già, sono a parte. I prezzi sono "da": più pagine o funzioni speciali cambiano il preventivo.</p>
     </div>
   </section>
 
-  <section class="a-section a-section--tint">
+  <section class="a-section a-white">
     <div class="container">
       <div class="a-head">
         <h2 class="a-h2">Domande che ci fanno spesso</h2>
       </div>
-      <div class="a-grid a-grid--2">
-        <div class="a-card"><h3 class="a-h3">Quanto tempo ci vuole?</h3><p>Dipende dal progetto. Per un sito vetrina di solito poche settimane, dal momento in cui abbiamo testi e foto. Te lo diciamo nel preventivo.</p></div>
-        <div class="a-card"><h3 class="a-h3">Devo preparare io i testi?</h3><p>Ci serve che ci racconti la tua attività. Ti aiutiamo noi a scrivere testi chiari, che spiegano cosa fai.</p></div>
-        <div class="a-card"><h3 class="a-h3">Posso modificare il sito da solo?</h3><p>Dove serve, sì: ti spieghiamo come. Oppure puoi affidare a noi le modifiche con l'assistenza.</p></div>
-        <div class="a-card"><h3 class="a-h3">Il preventivo costa qualcosa?</h3><p>No. È gratuito e senza impegno.</p></div>
+      <div class="a-faq">
+        <details><summary>Quanto tempo ci vuole?</summary><p>Dipende dal progetto. Per un sito vetrina di solito poche settimane, dal momento in cui abbiamo testi e foto. Te lo diciamo nel preventivo.</p></details>
+        <details><summary>Devo preparare io i testi?</summary><p>Ci serve che ci racconti la tua attività. Ti aiutiamo noi a scrivere testi chiari, che spiegano cosa fai e invitano a contattarti.</p></details>
+        <details><summary>Posso modificare il sito da solo?</summary><p>Dove serve, sì: ti spieghiamo come. Oppure ci affidi le modifiche con l'assistenza.</p></details>
+        <details><summary>Il preventivo costa qualcosa?</summary><p>No. È gratuito e senza impegno.</p></details>
       </div>
     </div>
   </section>

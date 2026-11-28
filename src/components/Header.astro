@@ -1,261 +1,44 @@
 ---
 const navLinks = [
-  { href: '/',            label: 'Home',      color: null },
-  { href: '/servizi/',    label: 'Servizi',   color: null },
-  { href: '/lavori/',     label: 'Lavori',    color: null },
-  { href: '/prezzi/',     label: 'Prezzi',    color: null },
-  { href: '/chi-siamo/',  label: 'Chi siamo', color: null },
-  { href: '/blog/',       label: 'Blog',      color: null },
+  { href: '/servizi/',   label: 'Servizi' },
+  { href: '/lavori/',    label: 'Lavori' },
+  { href: '/prezzi/',    label: 'Prezzi' },
+  { href: '/chi-siamo/', label: 'Chi siamo' },
+  { href: '/blog/',      label: 'Blog' },
 ];
 
 const currentPath = Astro.url.pathname;
-
-function isActive(href: string) {
-  if (href === '/') return currentPath === '/';
-  return currentPath.startsWith(href);
-}
+const isActive = (href: string) => currentPath.startsWith(href);
 ---
 
-<header class="site-header" role="banner" id="site-header">
-  <div class="container header-inner">
+<header class="a-header" role="banner" id="site-header">
+  <div class="container a-bar">
 
-    <!-- Logo -->
-    <a href="/" class="logo" aria-label="HablaSmart – torna alla homepage">
-      <img src="/HABLA%20SMART%20LOGO.png" alt="HablaSmart" class="logo-img" height="36" width="180" loading="eager">
+    <a href="/" class="a-brand" aria-label="Habla Smart, torna alla homepage">
+      <b>HABLA</b><span>SMART</span>
     </a>
 
-    <!-- Nav desktop -->
-    <nav class="main-nav" role="navigation" aria-label="Navigazione principale">
-      <ul class="nav-list" role="list">
-        {navLinks.map(link => (
-          <li>
-            <a
-              href={link.href}
-              class:list={['nav-link', { active: isActive(link.href) }, link.color ? `nav-link--${link.color}` : '']}
-              aria-current={isActive(link.href) ? 'page' : undefined}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <nav class="a-nav" aria-label="Navigazione principale">
+      {navLinks.map(link => (
+        <a href={link.href} class="a-navlink" aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+      ))}
+      <a href="/contatti/" class="a-btn a-btn--primary a-btn--sm" style="margin-left:.75rem">Chiedi un preventivo</a>
     </nav>
 
-    <!-- CTA -->
-    <a href="/contatti/" class="btn btn-primary header-cta">
-      Chiedi un preventivo
-    </a>
-
-    <!-- Hamburger -->
-    <button class="hamburger" id="hamburger"
-            aria-label="Apri menu di navigazione"
+    <button class="a-menu-btn" id="hamburger"
+            aria-label="Apri il menu"
             aria-expanded="false"
             aria-controls="mobile-menu">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
     </button>
   </div>
 
-  <!-- Menu mobile -->
-  <nav class="mobile-menu" id="mobile-menu"
-       role="navigation"
-       aria-label="Menu mobile"
-       aria-hidden="true">
-    <ul class="mobile-nav-list" role="list">
-      {navLinks.map(link => (
-        <li>
-          <a
-            href={link.href}
-            class:list={['mobile-nav-link', link.color ? `mobile-nav-link--${link.color}` : '']}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-      <li>
-        <a href="/contatti/" class="btn btn-primary mobile-cta">
-          Chiedi un preventivo
-        </a>
-      </li>
-    </ul>
+  <nav class="a-mobile" id="mobile-menu" aria-label="Menu mobile" aria-hidden="true">
+    {navLinks.map(link => (
+      <a href={link.href} class="a-navlink" aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+    ))}
+    <a href="/contatti/" class="a-btn a-btn--primary">Chiedi un preventivo</a>
   </nav>
 </header>
-
-<style>
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(255,255,255,.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border-light);
-  height: var(--header-height);
-  display: flex;
-  align-items: center;
-  transition: box-shadow var(--transition-base), border-color var(--transition-base);
-}
-.site-header.scrolled {
-  box-shadow: var(--shadow-sm);
-  border-color: var(--color-border);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  height: 100%;
-}
-
-/* Logo */
-.logo {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  transition: opacity var(--transition-fast);
-}
-.logo:hover { opacity: .8; }
-.logo-img {
-  height: 34px;
-  width: auto;
-  display: block;
-  margin-top: 8px;
-}
-
-/* Nav desktop */
-.main-nav { margin-left: auto; }
-.nav-list { display: flex; align-items: center; gap: var(--space-1); }
-
-.nav-link {
-  display: inline-block;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text-muted);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
-  position: relative;
-  letter-spacing: 0.01em;
-}
-
-/* Linea colorata sotto al link attivo */
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: var(--space-3);
-  right: var(--space-3);
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  opacity: 0;
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
-  transform: scaleX(0.5);
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--color-text);
-  background: var(--color-border-light);
-}
-
-.nav-link.active::after,
-.nav-link:hover::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-/* Colori per categoria */
-.nav-link--relazioni:hover,
-.nav-link--relazioni.active {
-  color: var(--color-relazioni);
-  background: var(--color-relazioni-light);
-}
-.nav-link--gruppi:hover,
-.nav-link--gruppi.active {
-  color: var(--color-gruppi);
-  background: var(--color-gruppi-light);
-}
-.nav-link--ia:hover,
-.nav-link--ia.active {
-  color: var(--color-ia);
-  background: var(--color-ia-light);
-}
-
-.header-cta {
-  flex-shrink: 0;
-  margin-left: var(--space-4);
-  padding: var(--space-2) var(--space-6);
-  font-size: var(--text-sm);
-  min-height: 38px;
-}
-
-/* Hamburger */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  padding: var(--space-2);
-  margin-left: auto;
-  border-radius: var(--radius-md);
-  transition: background var(--transition-fast);
-  min-width: 44px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-.hamburger:hover { background: var(--color-border-light); }
-.hamburger-line {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--color-text);
-  border-radius: 2px;
-  transition: all var(--transition-base);
-  transform-origin: center;
-}
-.hamburger.open .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.hamburger.open .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* Menu mobile */
-.mobile-menu {
-  position: absolute;
-  top: var(--header-height);
-  left: 0;
-  right: 0;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-8px);
-  opacity: 0;
-  visibility: hidden;
-  transition: all var(--transition-base);
-  z-index: 999;
-}
-.mobile-menu.open { transform: translateY(0); opacity: 1; visibility: visible; }
-.mobile-nav-list { display: flex; flex-direction: column; padding: var(--space-4) var(--space-6); gap: var(--space-1); }
-.mobile-nav-link {
-  display: block;
-  padding: var(--space-3) var(--space-4);
-  font-size: var(--text-md);
-  font-weight: 500;
-  color: var(--color-text);
-  border-radius: var(--radius-md);
-  transition: background var(--transition-fast);
-}
-.mobile-nav-link:hover { background: var(--color-border-light); }
-.mobile-nav-link--relazioni:hover { background: var(--color-relazioni-light); color: var(--color-relazioni); }
-.mobile-nav-link--gruppi:hover    { background: var(--color-gruppi-light);    color: var(--color-gruppi); }
-.mobile-nav-link--ia:hover        { background: var(--color-ia-light);        color: var(--color-ia); }
-
-.mobile-cta { margin-top: var(--space-3); text-align: center; justify-content: center; }
-
-@media (max-width: 900px) {
-  .main-nav, .header-cta { display: none; }
-  .hamburger { display: flex; }
-}
-</style>

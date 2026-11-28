@@ -14,26 +14,26 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
   description="Consigli pratici per professionisti e negozi: siti web, e-commerce, Google e software su misura, spiegati in modo semplice."
 >
 
-  <section class="a-page-hero">
+  <section class="a-pagehead">
     <div class="container">
-      <span class="a-eyebrow">Blog</span>
-      <h1 class="a-h1">Consigli semplici per farti trovare online</h1>
-      <p class="a-lead">Niente paroloni: cose pratiche che puoi usare subito nella tua attività.</p>
+      <h1 class="a-h1">Consigli semplici per farti trovare online.</h1>
+      <p class="a-lead">Niente paroloni. Cose pratiche da usare subito nella tua attività.</p>
     </div>
   </section>
 
-  <section class="a-section" style="padding-top:0">
+  <section class="a-section a-white" style="padding-top:2rem">
     <div class="container">
       {posts.length === 0
         ? <p>Presto i primi articoli.</p>
-        : <div class="a-grid a-grid--3">
+        : <div class="a-posts">
             {posts.map(post => (
-              <article class="a-card">
-                <span class="a-tag">{post.data.category}</span>
-                <h2 class="a-h3"><a href={`/blog/${post.slug}/`} style="text-decoration:none;color:inherit">{post.data.title}</a></h2>
-                <p>{post.data.description}</p>
-                <p class="a-post-meta">{fmt.format(post.data.pubDate)} · {readingTime(post.body)} min di lettura</p>
-                <a class="a-card-link" href={`/blog/${post.slug}/`}>Leggi →</a>
+              <article class="a-post">
+                <p class="a-post-meta">{post.data.category}<br />{fmt.format(post.data.pubDate)}<br />{readingTime(post.body)} min di lettura</p>
+                <div>
+                  <h2><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h2>
+                  <p>{post.data.description}</p>
+                  <a class="a-link" href={`/blog/${post.slug}/`}>Leggi l'articolo</a>
+                </div>
               </article>
             ))}
           </div>}

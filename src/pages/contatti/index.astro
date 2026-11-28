@@ -8,15 +8,14 @@ import { EMAIL, whatsappLink, hasWhatsapp } from '@/config';
   description="Raccontaci della tua attività. Ti rispondiamo con una proposta chiara. Preventivo gratuito e senza impegno."
 >
 
-  <section class="a-page-hero">
+  <section class="a-pagehead">
     <div class="container">
-      <span class="a-eyebrow">Contatti</span>
-      <h1 class="a-h1">Raccontaci cosa ti serve</h1>
-      <p class="a-lead">Due righe bastano. Ti rispondiamo con una proposta chiara. Il preventivo è gratuito e senza impegno.</p>
+      <h1 class="a-h1">Raccontaci cosa ti serve.</h1>
+      <p class="a-lead">Due righe bastano. Ti rispondiamo con una proposta chiara. Preventivo gratuito e senza impegno.</p>
     </div>
   </section>
 
-  <section class="a-section" style="padding-top:0">
+  <section class="a-section a-light">
     <div class="container a-contact">
 
       <form class="a-form" id="contact-form" novalidate>
@@ -51,18 +50,18 @@ import { EMAIL, whatsappLink, hasWhatsapp } from '@/config';
         </div>
         <label class="a-consent">
           <input type="checkbox" name="consent" required />
-          <span>Ho letto la <a href="/privacy/">informativa privacy</a> e accetto che i miei dati vengano usati per rispondermi.</span>
+          <span>Ho letto l'<a href="/privacy/" class="a-link">informativa privacy</a> e accetto che i miei dati vengano usati per rispondermi.</span>
         </label>
-        <button type="submit" class="btn btn-primary btn-lg" id="contact-submit">Invia la richiesta</button>
+        <button type="submit" class="a-btn a-btn--primary a-btn--lg" id="contact-submit">Invia la richiesta</button>
         <div class="a-form-msg" id="contact-msg" role="status" aria-live="polite"></div>
       </form>
 
       <aside class="a-aside">
-        <h3 class="a-h3">Preferisci scrivere direttamente?</h3>
-        <p>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-        {hasWhatsapp && <p><a class="btn btn-outline" href={whatsappLink()} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a></p>}
-        <h3 class="a-h3" style="margin-top:2rem">Cosa succede dopo</h3>
-        <ul class="a-list">
+        <h2 class="a-h3">Preferisci scrivere direttamente?</h2>
+        <p>Email: <a class="a-link" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        {hasWhatsapp && <p><a class="a-btn a-btn--line a-btn--sm" href={whatsappLink()} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a></p>}
+        <h2 class="a-h3" style="margin-top:1.75rem">Cosa succede dopo</h2>
+        <ul class="a-ticks">
           <li>Leggiamo la tua richiesta</li>
           <li>Ti scriviamo per capire meglio</li>
           <li>Ti mandiamo un preventivo chiaro</li>
@@ -89,7 +88,7 @@ import { EMAIL, whatsappLink, hasWhatsapp } from '@/config';
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const data = Object.fromEntries(new FormData(form).entries());
-    btn && (btn.disabled = true);
+    if (btn) btn.disabled = true;
     try {
       const res = await fetch('/api/contatto', {
         method: 'POST',
@@ -102,7 +101,7 @@ import { EMAIL, whatsappLink, hasWhatsapp } from '@/config';
     } catch {
       show('err', 'Qualcosa non ha funzionato. Riprova, oppure scrivici via email.');
     } finally {
-      btn && (btn.disabled = false);
+      if (btn) btn.disabled = false;
     }
   });
 </script>

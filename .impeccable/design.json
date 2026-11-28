@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: Habla Smart",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Night Ink", "canonical": "#0a1424", "tonalRamp": ["#04080f", "#0a1424", "#0f1d33", "#16294a", "#2a3d5c", "#5a6e8c", "#a9b8ce", "#e8eef7"] },
+      "ink-raised": { "role": "neutral", "displayName": "Raised Navy", "canonical": "#0f1d33", "tonalRamp": ["#0a1424", "#0f1d33", "#16294a", "#1f3560", "#2a3d5c", "#4a5f82", "#8497b5", "#c5d1e3"] },
+      "on-dark": { "role": "neutral", "displayName": "Frost Text", "canonical": "#e8eef7", "tonalRamp": ["#5a6e8c", "#7d8fa9", "#a9b8ce", "#c5d1e3", "#d6dfeb", "#e8eef7", "#f3f6fa", "#ffffff"] },
+      "cyan": { "role": "primary", "displayName": "Cyan Signal", "canonical": "#4cc9e8", "tonalRamp": ["#0a3a47", "#0f5a70", "#198aa8", "#2fb0d0", "#4cc9e8", "#7bdbf2", "#b0ebf8", "#e0f7fc"] },
+      "teal": { "role": "primary", "displayName": "Deep Teal", "canonical": "#0a6f8a", "tonalRamp": ["#04303b", "#064a5c", "#085a71", "#0a6f8a", "#2a8aa4", "#5aa8bd", "#a0cfdc", "#e6f3f7"] },
+      "paper": { "role": "neutral", "displayName": "Cold Paper", "canonical": "#f3f6fa", "tonalRamp": ["#475569", "#64748b", "#94a3b8", "#b6c2d2", "#d8e0ea", "#e6ecf3", "#f3f6fa", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "H1 dell'hero e delle pagine; Sora 700 con tracking stretto." },
+      "headline": { "displayName": "Headline", "purpose": "Titoli di sezione, text-wrap balance." },
+      "title": { "displayName": "Title", "purpose": "Titoli di riga servizio, passi, voci." },
+      "body": { "displayName": "Body", "purpose": "Testo corrente in Manrope, 16px su 1.7." },
+      "lead": { "displayName": "Lead", "purpose": "Sottotitolo di sezione, max 62ch." },
+      "label": { "displayName": "Label", "purpose": "Testo dei bottoni, Manrope 700." }
+    },
+    "shadows": [
+      { "name": "frame-dark", "value": "0 18px 40px -12px rgba(0,0,0,.55)", "purpose": "Cornice browser su fondo scuro (hero)." },
+      { "name": "frame-light", "value": "0 14px 30px -14px rgba(10,20,36,.28)", "purpose": "Cornice browser su fondo chiaro (lavori)." },
+      { "name": "field-focus", "value": "0 0 0 3px rgba(10,111,138,.2)", "purpose": "Anello di focus dei campi form." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo-soft", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Transizioni colore dei bottoni (200ms) e entrata dell'hero (700ms, translateY 14px)." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "960px" },
+      { "name": "phone", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (on dark)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Azione principale su fascia scura: ciano pieno, testo ink.",
+      "html": "<button class=\"ds-btn-primary\">Chiedi un preventivo gratuito</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.4rem; font:700 .95rem/1 Manrope, system-ui, sans-serif; letter-spacing:.01em; background:#4cc9e8; color:#0a1424; border:1.5px solid transparent; border-radius:6px; cursor:pointer; transition:background-color .2s cubic-bezier(.22,1,.36,1); } .ds-btn-primary:hover { background:#7bdbf2; } .ds-btn-primary:focus-visible { outline:2px solid #4cc9e8; outline-offset:3px; }"
+    },
+    {
+      "name": "Primary Button (on light)",
+      "kind": "button",
+      "refersTo": "button-primary-on-light",
+      "description": "Azione principale su fascia chiara: ink pieno, testo bianco.",
+      "html": "<button class=\"ds-btn-light\">Chiedi un preventivo gratuito</button>",
+      "css": ".ds-btn-light { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.4rem; font:700 .95rem/1 Manrope, system-ui, sans-serif; background:#0a1424; color:#fff; border:1.5px solid transparent; border-radius:6px; cursor:pointer; transition:background-color .2s cubic-bezier(.22,1,.36,1); } .ds-btn-light:hover { background:#16294a; } .ds-btn-light:focus-visible { outline:2px solid #0a6f8a; outline-offset:3px; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Azione secondaria su scuro: contorno semitrasparente, hover ciano.",
+      "html": "<button class=\"ds-btn-line\">Guarda i lavori</button>",
+      "css": ".ds-btn-line { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.4rem; font:700 .95rem/1 Manrope, system-ui, sans-serif; background:transparent; color:#e8eef7; border:1.5px solid rgba(232,238,247,.42); border-radius:6px; cursor:pointer; transition:border-color .2s, color .2s; } .ds-btn-line:hover { border-color:#4cc9e8; color:#4cc9e8; } .ds-btn-line:focus-visible { outline:2px solid #4cc9e8; outline-offset:3px; }"
+    },
+    {
+      "name": "Service Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Servizio come riga filettata: nome, descrizione, prezzo. Sostituisce le card.",
+      "html": "<div class=\"ds-row\"><div><h3>Sito vetrina</h3><p class=\"ds-for\">Studi, professionisti, negozi</p></div><p class=\"ds-what\">Il sito che ti fa trovare quando cercano quello che fai.</p><span class=\"ds-price\">da 600 €</span></div>",
+      "css": ".ds-row { display:grid; grid-template-columns:1.1fr 1.5fr auto; gap:2rem; align-items:start; padding:2rem 0; border-top:1px solid #d8e0ea; border-bottom:1px solid #d8e0ea; background:#f3f6fa; font-family:Manrope, system-ui, sans-serif; } .ds-row h3 { margin:0 0 .4rem; font:600 1.2rem/1.3 Sora, Manrope, sans-serif; letter-spacing:-.01em; color:#0a1424; } .ds-for { margin:0; font-size:.92rem; color:#475569; } .ds-what { margin:0; color:#0a1424; } .ds-price { font:700 1.25rem Sora, Manrope, sans-serif; letter-spacing:-.02em; color:#0a1424; white-space:nowrap; }"
+    },
+    {
+      "name": "Browser Frame",
+      "kind": "card",
+      "refersTo": "browser-frame",
+      "description": "Cornice sottile con tre puntini e host; contiene screenshot reali. Unica ombra del sistema.",
+      "html": "<figure class=\"ds-frame\"><div class=\"ds-bar\"><i></i><i></i><i></i><span>studiodentistico.example</span></div><div class=\"ds-shot\"></div></figure>",
+      "css": ".ds-frame { margin:0; background:#0f1d33; border:1px solid rgba(160,185,222,.18); border-radius:8px; overflow:hidden; box-shadow:0 18px 40px -12px rgba(0,0,0,.55); width:320px; } .ds-bar { display:flex; align-items:center; gap:.4rem; padding:.55rem .8rem; border-bottom:1px solid rgba(160,185,222,.18); font:.72rem Manrope, sans-serif; color:#a9b8ce; } .ds-bar i { width:8px; height:8px; border-radius:50%; background:#2a3d5c; } .ds-bar span { margin-left:.5rem; } .ds-shot { aspect-ratio:1440/900; background:#16294a; }"
+    },
+    {
+      "name": "Featured Plan",
+      "kind": "card",
+      "refersTo": "plan-card-featured",
+      "description": "Piano in evidenza: scuro anche in una fascia chiara, prezzo Sora, spunte ciano.",
+      "html": "<div class=\"ds-plan\"><h2>E-commerce</h2><p class=\"ds-pp\"><small>da</small>1.800 €</p><ul><li>Negozio Shopify</li><li>Assistenza dedicata</li></ul><button class=\"ds-pbtn\">Chiedi un preventivo</button></div>",
+      "css": ".ds-plan { background:#0a1424; color:#e8eef7; padding:2.25rem 2rem; border-radius:8px; width:300px; font-family:Manrope, sans-serif; } .ds-plan h2 { margin:0 0 1.25rem; font:700 1.25rem Sora, sans-serif; letter-spacing:-.015em; color:#fff; } .ds-pp { margin:0 0 1.5rem; font:700 2.6rem/1 Sora, sans-serif; letter-spacing:-.035em; color:#fff; } .ds-pp small { font:600 .95rem Manrope, sans-serif; letter-spacing:0; color:#a9b8ce; margin-right:.35rem; } .ds-plan ul { list-style:none; margin:0 0 2rem; padding:0; display:grid; gap:.7rem; } .ds-plan li { position:relative; padding-left:1.5rem; color:#c5d1e3; } .ds-plan li::before { content:''; position:absolute; left:0; top:.5em; width:.7rem; height:.4rem; border-left:2px solid #4cc9e8; border-bottom:2px solid #4cc9e8; transform:rotate(-45deg) translateY(-30%); } .ds-pbtn { width:100%; min-height:48px; border:0; border-radius:6px; background:#4cc9e8; color:#0a1424; font:700 .95rem Manrope, sans-serif; cursor:pointer; } .ds-pbtn:hover { background:#7bdbf2; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Campo form bianco con bordo freddo; focus teal con anello al 20%.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-n\">Nome</label><input id=\"ds-n\" type=\"text\" placeholder=\"Il tuo nome\" /></div>",
+      "css": ".ds-field { display:grid; gap:.45rem; font-family:Manrope, sans-serif; } .ds-field label { font-weight:700; font-size:.9rem; color:#0a1424; } .ds-field input { font:inherit; color:#0a1424; background:#fff; padding:.8rem 1rem; min-height:50px; border:1px solid #b6c2d2; border-radius:6px; transition:border-color .2s, box-shadow .2s; } .ds-field input:hover { border-color:#64748b; } .ds-field input:focus { outline:none; border-color:#0a6f8a; box-shadow:0 0 0 3px rgba(10,111,138,.2); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Header ink con logo Sora e barretta ciano; pagina corrente sottolineata in ciano.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><b>Habla</b><span>Smart</span></a><nav><a href=\"#\">Servizi</a><a href=\"#\" aria-current=\"page\">Lavori</a><a href=\"#\">Prezzi</a></nav></header>",
+      "css": ".ds-header { display:flex; align-items:center; justify-content:space-between; height:72px; padding:0 1.25rem; background:#0a1424; border-bottom:1px solid rgba(160,185,222,.18); } .ds-brand { position:relative; display:inline-flex; gap:.1rem; padding-bottom:6px; text-decoration:none; font:1.3rem Sora, sans-serif; letter-spacing:-.02em; color:#fff; } .ds-brand b { font-weight:800; } .ds-brand span { font-weight:300; color:#a9b8ce; } .ds-brand::after { content:''; position:absolute; left:0; bottom:0; width:44%; height:3px; background:#4cc9e8; border-radius:2px; } .ds-header nav { display:flex; gap:.25rem; } .ds-header nav a { color:#a9b8ce; text-decoration:none; font:600 .93rem Manrope, sans-serif; padding:.55rem .8rem; border-radius:6px; transition:color .2s, background-color .2s; } .ds-header nav a:hover { color:#fff; background:rgba(255,255,255,.06); } .ds-header nav a[aria-current=page] { color:#fff; border-radius:0; box-shadow:inset 0 -2px 0 #4cc9e8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Firm's Front Desk",
+    "overview": "Una piccola agenzia che si presenta come uno studio di ingegneria seria, perche' un dentista deve fidarsi a consegnarle il proprio sito. La superficie e' blu notte con pannelli navy rialzati, testo grigio freddo, un unico accento ciano calmo. Servizi e prezzi sono righe filettate e tabelle, mai card con icone. Le immagini sono screenshot veri di siti cliente dentro sottili cornici da browser. La voce dei testi resta diretta e da commerciante; la grafica resta sobria.\n\nIl sistema alterna fasce scure (ink, ink-raised) e fasce chiare (paper, white) lungo la pagina. Il ritmo e' dato da filetti sottili, non da ombre o decorazioni. Angoli a 6px sui controlli, 8px sui contenitori. Nessun bagliore, nessun gradiente, nessun testo sfumato.",
+    "keyCharacteristics": [
+      "Fondo blu notte con pannelli navy rialzati, alternato a fasce carta fredda.",
+      "Un solo accento: ciano su scuro, teal profondo su chiaro.",
+      "Righe e filetti al posto di card e icone.",
+      "Screenshot reali in cornici browser sottili come unica immagine.",
+      "Sora per titoli, Manrope per il testo, entrambi self-hosted e variabili.",
+      "Movimento minimo: una sola entrata dell'hero, rispetta reduced-motion."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Il ciano e' l'unico colore accentato. Su scuro e' Cyan Signal, su chiaro e' Deep Teal; mai i due nella stessa fascia come colori concorrenti.", "section": "colors" },
+      { "name": "The Contrast Pair Rule", "body": "Il bottone primario inverte con la fascia: ciano su scuro, ink su chiaro. Il piano in evidenza resta scuro con bottone ciano anche dentro una sezione chiara.", "section": "colors" },
+      { "name": "The Tight Display Rule", "body": "Sora sopra 1.75rem ha sempre tracking negativo (da -0.02em a -0.035em); Manrope non ha mai tracking negativo.", "section": "typography" },
+      { "name": "The Price Is Display Rule", "body": "I prezzi sono in Sora 700 (1.25rem nelle righe, 2.6rem nei piani), mai in Manrope.", "section": "typography" },
+      { "name": "The Frame-Only Shadow Rule", "body": "Solo le cornici browser proiettano un'ombra; ogni altro contenitore e' piatto con bordo da 1px.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do alternare fasce ink, ink-raised, paper e white, separandole con filetti da 1px.",
+      "Do usare un solo accento per fascia: Cyan Signal su scuro, Deep Teal su chiaro.",
+      "Do mostrare lavori reali in cornici browser; per un lavoro non ancora online usare il riquadro scuro \"in arrivo\".",
+      "Do esprimere servizi e prezzi come righe o tabelle filettate.",
+      "Do mantenere angoli a 6px sui controlli e 8px sui contenitori.",
+      "Do rispettare prefers-reduced-motion; l'unico movimento e' l'entrata dell'hero (translateY 14px, 700ms)."
+    ],
+    "donts": [
+      "Don't usare card con icone o emoji per i servizi.",
+      "Don't usare pulsanti a pillola, gradienti, testo sfumato o bagliori.",
+      "Don't aggiungere ombre fuori dalle cornici browser.",
+      "Don't impostare Sora con tracking positivo o Manrope per i titoli.",
+      "Don't usare il ciano come riempimento di grandi superfici; resta segnale.",
+      "Don't mostrare come completato un lavoro che non e' online."
+    ]
+  }
+}

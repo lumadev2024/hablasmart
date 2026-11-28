@@ -27,3 +27,8 @@ Thumbs.db
 
 # Astro
 .astro/
+
+# Impeccable: materiale di lavoro (schermate di controllo, mock)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
