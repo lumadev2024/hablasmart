@@ -10,9 +10,13 @@ const CALC = {
     base: 600,
     extras: [
       { id: 'pagine', label: 'Più di 6 pagine', add: 200 },
-      { id: 'prenota', label: 'Prenotazione o richiesta appuntamento online', add: 250 },
       { id: 'blog', label: 'Blog o novità da aggiornare', add: 150 },
-      { id: 'lingue', label: 'Sito in più lingue', add: 200 },
+      { id: 'lingue', label: 'Sito in 3 lingue in più', add: 200 },
+      { id: 'testi', label: 'Testi scritti da noi', add: 150 },
+      { id: 'foto', label: 'Foto professionali e ritocco immagini', add: 150 },
+      { id: 'maps', label: 'Collegamento a Google Maps e recensioni', add: 100 },
+      { id: 'logo', label: 'Logo semplice', add: 150, group: 'logo' },
+      { id: 'logopro', label: 'Logo professionale', add: 500, group: 'logo' },
     ],
   },
   'E-commerce': {
@@ -20,7 +24,9 @@ const CALC = {
     extras: [
       { id: 'prodotti', label: 'Più di 50 prodotti da caricare', add: 300 },
       { id: 'spedizioni', label: 'Spedizioni o pagamenti particolari', add: 200 },
-      { id: 'lingue', label: 'Negozio in più lingue', add: 250 },
+      { id: 'lingue', label: 'Negozio in 3 lingue in più', add: 250 },
+      { id: 'testi', label: 'Testi delle schede prodotto scritti da noi', add: 300 },
+      { id: 'gestionale', label: 'Collegamento con gestionale o magazzino', add: 0, quote: true },
     ],
   },
   'Software su misura': { base: 0, extras: [] },
@@ -74,7 +80,8 @@ const CALC = {
   function initCalc() {
   const root = document.querySelector<HTMLElement>('.a-calc');
   if (root) {
-    const data = JSON.parse(root.dataset.calc || '{}') as Record<string, { base: number; extras: { id: string; label: string; add: number }[] }>;
+    type Extra = { id: string; label: string; add: number; group?: string; quote?: boolean };
+    const data = JSON.parse(root.dataset.calc || '{}') as Record<string, { base: number; extras: Extra[] }>;
     const extrasBox = document.getElementById('extras')!;
     const step2 = document.getElementById('extras-step')!;
     const priceEl = document.getElementById('calc-price')!;
@@ -90,9 +97,17 @@ const CALC = {
       const cfg = data[tipo()];
       step2.hidden = cfg.extras.length === 0;
       extrasBox.innerHTML = cfg.extras
-        .map((x) => `<label class="a-choice a-choice--check"><input type="checkbox" value="${x.id}" /><span><b>${x.label}</b></span></label>`)
+        .map((x) => `<label class="a-choice a-choice--check"><input type="checkbox" value="${x.id}" data-group="${x.group || ''}" /><span><b>${x.label}</b></span></label>`)
         .join('');
     }
+
+    // Logo semplice e logo professionale si escludono a vicenda.
+    extrasBox.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.checked && el.dataset.group) {
+        extrasBox.querySelectorAll<HTMLInputElement>(`input[data-group="${el.dataset.group}"]`).forEach((o) => { if (o !== el) o.checked = false; });
+      }
+    });
 
     function update() {
       const t = tipo();
@@ -104,9 +119,10 @@ const CALC = {
         subEl.textContent = 'Dipende da cosa deve fare. La chiamata di analisi è gratuita.';
       } else {
         const total = cfg.base + chosen.reduce((s, x) => s + x.add, 0);
+        const hasQuote = chosen.some((x) => x.quote);
         priceEl.textContent = 'da ' + eur(total);
-        subEl.textContent = 'Stima indicativa, IVA esclusa.';
-        [`${t === 'E-commerce' ? 'Negozio Shopify' : 'Sito vetrina'} (base ${eur(cfg.base)})`, ...chosen.map((x) => `${x.label} (+${eur(x.add)})`)].forEach((txt) => {
+        subEl.textContent = hasQuote ? 'Più il collegamento al gestionale, da preventivare. IVA esclusa.' : 'Stima indicativa, IVA esclusa.';
+        [`${t === 'E-commerce' ? 'Negozio Shopify' : 'Sito vetrina'} (base ${eur(cfg.base)})`, ...chosen.map((x) => `${x.label} (${x.quote ? 'su preventivo' : '+' + eur(x.add)})`)].forEach((txt) => {
           const li = document.createElement('li');
           li.textContent = txt;
           listEl.appendChild(li);
