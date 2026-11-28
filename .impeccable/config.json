@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "courier new",
+        "createdAt": "2026-11-28T03:44:21.664Z",
+        "reason": "agent: monospace face for inline code in legacy .prose rule; code is a domain-appropriate use and no agency page renders it; user did not decide"
+      }
+    ]
+  }
+}
