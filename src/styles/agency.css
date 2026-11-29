@@ -493,10 +493,9 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
   .a-hero::after { width: 34rem; height: 34rem; right: -8rem; bottom: -14rem; background: radial-gradient(circle, rgba(10,111,138,.55), transparent 65%); animation: a-drift-b 20s ease-in-out infinite alternate; }
   .a-hero > .container { position: relative; }
   .a-hero-grid { position: relative; }
-  .a-hero-grid::before { content: ''; position: absolute; inset: -4rem -2rem; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(169,184,206,.16) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); animation: a-grid 40s linear infinite; }
+  .a-hero-grid::before { content: ''; position: absolute; inset: -4rem -2rem; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(169,184,206,.16) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); }
   @keyframes a-drift-a { to { transform: translate(8rem, 5rem) scale(1.15); } }
   @keyframes a-drift-b { to { transform: translate(-7rem, -4rem) scale(1.2); } }
-  @keyframes a-grid { to { background-position: 28px 28px; } }
 
   /* Finestre del browser che fluttuano */
   .a-frames .a-frame:nth-child(1) { animation: a-float 7s ease-in-out infinite; }
@@ -504,12 +503,11 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
   @keyframes a-float { 50% { transform: translateY(-9px); } }
 
   /* Parole in ciano con alone che pulsa piano */
-  .a-hero .a-cy { animation: a-glow 4s ease-in-out 1.2s infinite; }
-  @keyframes a-glow { 0%, 100% { text-shadow: 0 0 0 rgba(76,201,232,0); } 50% { text-shadow: 0 0 24px rgba(76,201,232,.45); } }
+  .a-hero .a-cy { text-shadow: 0 0 22px rgba(76,201,232,.28); }
 
   /* Pulsante principale dell'hero: alone che pulsa + riflesso al passaggio */
-  .a-hero .a-btn--primary { animation: a-pulse 3s ease-out 2s infinite; }
-  @keyframes a-pulse { 0% { box-shadow: 0 0 0 0 rgba(76,201,232,.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(76,201,232,0); } }
+  .a-hero .a-btn--primary::after { animation: a-sweep 6s ease-in-out 2s infinite; }
+  @keyframes a-sweep { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
   .a-btn--primary { position: relative; overflow: hidden; }
   .a-btn--primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
   .a-btn--primary:hover::after { transform: translateX(120%); transition: transform .7s ease; }
@@ -568,15 +566,22 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
 .a-hero > .container, .a-pagehead > .container, .a-cta > .container, .a-calc-result > * { position: relative; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .a-line-run { animation: a-run 14s linear infinite; }
-  .a-line--2 .a-line-run { animation-duration: 19s; animation-delay: -6s; }
-  .a-line--3 .a-line-run { animation-duration: 25s; animation-delay: -12s; }
-  .a-lines { animation: a-sway 11s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+  /* 30 fotogrammi al secondo bastano per un moto lento e dimezzano il lavoro di disegno */
+  .a-line-run { animation: a-run 14s steps(420) infinite; }
+  .a-line--2 .a-line-run { animation: a-run 19s steps(570) -6s infinite; }
+  .a-line--3 .a-line-run { animation: a-run 25s steps(750) -12s infinite; }
   @keyframes a-run { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
-  @keyframes a-sway { from { transform: translateY(-10px) scale(1.02); } to { transform: translateY(12px) scale(1.02); } }
 }
 @media (prefers-reduced-motion: reduce) { .a-line-run { display: none; } .a-line-base { opacity: .3; } }
 
 /* Hero: le linee sfumano dietro il testo e si fanno vive verso destra */
 .a-lines--hero { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.35) 40%, #000 62%); mask-image: linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.35) 40%, #000 62%); }
 .a-lines--band { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.2) 45%, #000 70%); mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.2) 45%, #000 70%); }
+
+/* Prestazioni: fuori schermo le animazioni si fermano */
+.m-off .a-line-run, .m-off .a-frame, .m-off::before, .m-off::after, .m-off .a-btn--primary::after { animation-play-state: paused !important; }
+.a-lines { contain: strict; }
+@media (max-width: 700px) { .a-line--3 { display: none; } }
+
+/* Telefoni: meno elementi animati insieme */
+@media (max-width: 700px) { .a-hero::before, .a-hero::after { display: none; } .a-frames .a-frame { animation: none !important; } }

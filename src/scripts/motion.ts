@@ -135,6 +135,14 @@ function tilt() {
   });
 }
 
+/** Ferma le animazioni decorative quando la sezione non è visibile. */
+let offObserver: IntersectionObserver | null = null;
+function pauseOffscreen() {
+  offObserver?.disconnect();
+  offObserver = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('m-off', !e.isIntersecting)), { rootMargin: '80px' });
+  document.querySelectorAll('.a-hero, .a-pagehead, .a-cta, .a-calc-result').forEach((el) => offObserver!.observe(el));
+}
+
 export function initMotion() {
   document.documentElement.classList.add('m-ready');
   reveal();
@@ -143,6 +151,7 @@ export function initMotion() {
   words();
   steps();
   tilt();
+  pauseOffscreen();
 }
 
 /** Anima un numero (usato dal calcolatore). Il testo finale è sempre garantito. */
