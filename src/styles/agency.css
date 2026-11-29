@@ -151,10 +151,9 @@ a { text-underline-offset: 3px; }
   background: var(--ink); border-bottom: 1px solid var(--line-dark);
 }
 .a-header .a-bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.a-brand { display: inline-flex; align-items: baseline; gap: .1rem; text-decoration: none; font-family: var(--font-serif); font-size: 1.3rem; letter-spacing: -.02em; color: #fff; position: relative; padding-bottom: 6px; }
+.a-brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--font-serif); font-size: 1.3rem; letter-spacing: -.02em; color: #fff; position: relative; }
 .a-brand b { font-weight: 800; }
 .a-brand span { font-weight: 300; color: var(--on-dark-2); }
-.a-brand::after { content: ''; position: absolute; left: 0; bottom: 0; width: 44%; height: 3px; background: var(--cy); border-radius: 2px; }
 .a-nav { display: flex; align-items: center; gap: .25rem; }
 .a-nav a.a-navlink { color: var(--on-dark-2); text-decoration: none; font-weight: 600; font-size: .93rem; padding: .55rem .8rem; border-radius: 6px; transition: color .2s, background-color .2s; }
 .a-nav a.a-navlink:hover { color: #fff; background: rgba(255,255,255,.06); }
@@ -518,8 +517,8 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
   /* Menu: sottolineatura che si disegna */
   .a-nav a.a-navlink:not([aria-current="page"]) { background-image: linear-gradient(var(--cy), var(--cy)); background-repeat: no-repeat; background-position: 50% calc(100% - 4px); background-size: 0 2px; transition: color .2s, background-size .3s ease; }
   .a-nav a.a-navlink:not([aria-current="page"]):hover { background-size: calc(100% - 1.6rem) 2px; }
-  .a-brand::after { transition: width .35s ease; }
-  .a-brand:hover::after { width: 100%; }
+  .a-brand-mark { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .a-brand:hover .a-brand-mark { transform: scale(1.08) rotate(-3deg); }
 
   /* Card: inclinazione 3D guidata dal mouse */
   .a-card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, border-color .2s, box-shadow .25s; will-change: transform; }
@@ -585,3 +584,8 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
 
 /* Telefoni: meno elementi animati insieme */
 @media (max-width: 700px) { .a-hero::before, .a-hero::after { display: none; } .a-frames .a-frame { animation: none !important; } }
+
+/* Logo: monogramma H + scritta */
+.a-brand-mark { display: block; height: 32px; width: auto; flex: none; }
+.a-wm { display: inline-flex; align-items: baseline; gap: .1rem; }
+.a-brand .a-wm { font-weight: inherit; color: inherit; }
