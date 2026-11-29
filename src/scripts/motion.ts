@@ -15,6 +15,8 @@ const GROUPS: Array<[string, string]> = [
 const SINGLES = '.a-work, .a-band, .a-formcard, .a-block, .a-calc, .a-aside, .a-cta-inner, .a-pains-cta';
 
 let stopScroll: (() => void) | null = null;
+const stopsView: Array<() => void> = [];
+document.addEventListener('astro:before-swap', () => { stopsView.splice(0).forEach((f) => f()); stopScroll?.(); stopScroll = null; });
 
 function reveal() {
   if (reduce()) return;
@@ -25,22 +27,22 @@ function reveal() {
       const items = child === ':scope' ? [p] : Array.from(p.querySelectorAll<HTMLElement>(child));
       if (!items.length) return;
       items.forEach((i) => i.setAttribute('data-m', ''));
-      inView(p, () => {
+      stopsView.push(inView(p, () => {
         animate(items, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0px)'] },
           { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: stagger(0.07) })
           .finished.then(() => items.forEach((i) => { i.style.opacity = ''; i.style.transform = ''; i.removeAttribute('data-m'); }));
-      }, { amount: 0.15 });
+      }, { amount: 0.15 }));
     });
   });
 
   document.querySelectorAll<HTMLElement>(SINGLES).forEach((el) => {
     if (el.hasAttribute('data-m')) return;
     el.setAttribute('data-m', '');
-    inView(el, () => {
+    stopsView.push(inView(el, () => {
       animate(el, { opacity: [0, 1], transform: ['translateY(22px)', 'translateY(0px)'] },
         { duration: 0.7, ease: [0.22, 1, 0.36, 1] })
         .finished.then(() => { el.style.opacity = ''; el.style.transform = ''; el.removeAttribute('data-m'); });
-    }, { amount: 0.12 });
+    }, { amount: 0.12 }));
   });
 }
 
