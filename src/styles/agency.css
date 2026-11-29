@@ -548,3 +548,35 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
   .a-band:hover { box-shadow: 0 18px 40px -24px rgba(13,31,59,.5); }
 }
 @media (prefers-reduced-motion: reduce) { .m-w { opacity: 1; transform: none; } }
+
+/* ============================================================
+   LINEE CIANO — richiamo del biglietto da visita
+============================================================ */
+.a-hero, .a-pagehead, .a-cta, .a-calc-result { position: relative; overflow: hidden; isolation: isolate; }
+.a-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.a-line path { fill: none; stroke: var(--cy); stroke-linecap: round; }
+.a-line-base { stroke-width: 1.5; opacity: .26; }
+.a-line-run { stroke-width: 2.4; opacity: .95; stroke-dasharray: 150 850; stroke-dashoffset: 0; }
+.a-line--2 .a-line-base { opacity: .18; }
+.a-line--2 .a-line-run { stroke-dasharray: 110 890; opacity: .75; }
+.a-line--3 .a-line-base { opacity: .14; }
+.a-line--3 .a-line-run { stroke-dasharray: 90 910; opacity: .6; }
+/* Fasce e pannello: una sola linea in meno, più discrete */
+.a-lines--band .a-line--3, .a-lines--panel .a-line--2, .a-lines--panel .a-line--3 { display: none; }
+.a-lines--band .a-line-base { opacity: .2; }
+.a-lines--panel .a-line-base { opacity: .22; }
+.a-hero > .container, .a-pagehead > .container, .a-cta > .container, .a-calc-result > * { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .a-line-run { animation: a-run 14s linear infinite; }
+  .a-line--2 .a-line-run { animation-duration: 19s; animation-delay: -6s; }
+  .a-line--3 .a-line-run { animation-duration: 25s; animation-delay: -12s; }
+  .a-lines { animation: a-sway 11s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+  @keyframes a-run { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+  @keyframes a-sway { from { transform: translateY(-10px) scale(1.02); } to { transform: translateY(12px) scale(1.02); } }
+}
+@media (prefers-reduced-motion: reduce) { .a-line-run { display: none; } .a-line-base { opacity: .3; } }
+
+/* Hero: le linee sfumano dietro il testo e si fanno vive verso destra */
+.a-lines--hero { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.35) 40%, #000 62%); mask-image: linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.35) 40%, #000 62%); }
+.a-lines--band { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.2) 45%, #000 70%); mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.2) 45%, #000 70%); }

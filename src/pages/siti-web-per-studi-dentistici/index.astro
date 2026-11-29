@@ -1,4 +1,5 @@
 ---
+import CyanLines from '@/components/CyanLines.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BrowserFrame from '@/components/BrowserFrame.astro';
 import LeadForm from '@/components/LeadForm.astro';
@@ -62,6 +63,7 @@ const serviceLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
 
   <section class="a-hero">
+    <CyanLines variant="hero" />
     <div class="container a-hero-grid">
       <div class="a-hero-copy">
         <h1 class="a-h1">Siti web per studi dentistici che portano <span class="a-cy">pazienti</span> in studio.</h1>
@@ -197,6 +199,7 @@ const serviceLd = {
   </section>
 
   <section class="a-section a-cta a-dark2" id="richiesta">
+    <CyanLines variant="band" />
     <div class="container a-cta-split">
       <div>
         <h2 class="a-h2">Raccontaci il tuo studio.</h2>

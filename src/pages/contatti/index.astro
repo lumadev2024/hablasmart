@@ -1,4 +1,5 @@
 ---
+import CyanLines from '@/components/CyanLines.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import { EMAIL, whatsappLink, hasWhatsapp } from '@/config';
@@ -10,6 +11,7 @@ import { EMAIL, whatsappLink, hasWhatsapp } from '@/config';
 >
 
   <section class="a-pagehead">
+    <CyanLines variant="band" />
     <div class="container">
       <h1 class="a-h1">Raccontaci cosa ti serve.</h1>
       <p class="a-lead">Due minuti per compilare. Ti rispondiamo entro un giorno lavorativo con una proposta chiara. Preventivo gratuito e senza impegno.</p>

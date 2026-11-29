@@ -1,0 +1,21 @@
+---
+/**
+ * Linee ciano che attraversano lo sfondo, richiamo del biglietto da visita.
+ * Decorative: nascoste agli screen reader. Le animazioni sono in agency.css.
+ */
+interface Props { variant?: 'hero' | 'band' | 'panel'; }
+const { variant = 'band' } = Astro.props;
+const paths = [
+  'M-60 430 C 300 470, 620 310, 900 200 S 1350 30, 1520 -20',
+  'M-60 530 C 380 530, 700 390, 1000 290 S 1400 140, 1520 100',
+  'M-60 340 C 250 310, 520 390, 820 260 S 1300 90, 1520 70',
+];
+---
+<svg class={`a-lines a-lines--${variant}`} viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {paths.map((d, i) => (
+    <g class={`a-line a-line--${i + 1}`}>
+      <path class="a-line-base" d={d} pathLength="1000" vector-effect="non-scaling-stroke" />
+      <path class="a-line-run" d={d} pathLength="1000" vector-effect="non-scaling-stroke" />
+    </g>
+  ))}
+</svg>

@@ -1,4 +1,5 @@
 ---
+import CyanLines from '@/components/CyanLines.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { readingTime } from '@/utils/readingTime';
@@ -15,6 +16,7 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
 >
 
   <section class="a-pagehead">
+    <CyanLines variant="band" />
     <div class="container">
       <h1 class="a-h1">Consigli semplici per farti trovare online.</h1>
       <p class="a-lead">Niente paroloni. Cose pratiche da usare subito nella tua attività.</p>

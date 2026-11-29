@@ -1,4 +1,5 @@
 ---
+import CyanLines from '@/components/CyanLines.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { whatsappLink, hasWhatsapp } from '@/config';
 
@@ -40,6 +41,7 @@ const CALC = {
 >
 
   <section class="a-pagehead">
+    <CyanLines variant="band" />
     <div class="container">
       <h1 class="a-h1">Quanto costa il tuo sito?</h1>
       <p class="a-lead">Rispondi a due domande. Ti diciamo da quanto parte. Poi il preventivo preciso lo prepariamo noi, gratis.</p>
@@ -64,6 +66,7 @@ const CALC = {
       </div>
 
       <aside class="a-calc-result" aria-live="polite">
+    <CyanLines variant="panel" />
         <p class="a-calc-label">Il tuo progetto parte</p>
         <p class="a-calc-price" id="calc-price">da 800 €</p>
         <p class="a-calc-sub" id="calc-sub">Stima indicativa, IVA esclusa.</p>

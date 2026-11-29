@@ -1,4 +1,5 @@
 ---
+import CyanLines from '@/components/CyanLines.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { readingTime } from '@/utils/readingTime';
@@ -20,6 +21,7 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
   pubDate={post.data.pubDate}
 >
   <section class="a-pagehead">
+    <CyanLines variant="band" />
     <div class="container">
       <p class="a-post-meta" style="color:var(--on-dark-2);margin-bottom:1rem">{post.data.category} · {fmt.format(post.data.pubDate)} · {readingTime(post.body)} min di lettura</p>
       <h1 class="a-h1" style="max-width:26ch">{post.data.title}</h1>
