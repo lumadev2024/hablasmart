@@ -85,6 +85,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image"       content={ogImageURL} />
 
+  <script is:inline>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-js");setTimeout(function(){document.documentElement.classList.remove("m-js")},4000)}</script>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <slot name="head" />
 
@@ -125,6 +126,12 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
 
   <Footer />
   <StickyCta />
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <script>
+    import { initMotion } from '@/scripts/motion';
+    document.addEventListener('astro:page-load', () => { document.documentElement.classList.add('m-js'); initMotion(); });
+  </script>
 
   <!-- Script globale: scroll reveal + hamburger -->
   <script>

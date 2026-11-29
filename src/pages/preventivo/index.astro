@@ -118,12 +118,14 @@ const CALC = {
       const chosen = cfg.extras.filter((x) => picked().includes(x.id));
       listEl.innerHTML = '';
       if (t === 'Software su misura') {
-        priceEl.textContent = 'Su preventivo';
+        priceEl.dataset.v = '0'; priceEl.textContent = 'Su preventivo';
         subEl.textContent = 'Dipende da cosa deve fare. La chiamata di analisi è gratuita.';
       } else {
         const total = cfg.base + chosen.reduce((s, x) => s + x.add, 0);
         const hasQuote = chosen.some((x) => x.quote);
-        priceEl.textContent = 'da ' + eur(total);
+        const prev = Number(priceEl.dataset.v || 0); priceEl.dataset.v = String(total);
+        const tween = (window as any).__tweenText;
+        if (tween && prev) tween(priceEl, prev, total, (n: number) => 'da ' + eur(n)); else priceEl.textContent = 'da ' + eur(total);
         subEl.textContent = hasQuote ? 'Più il collegamento al gestionale, da preventivare. IVA esclusa.' : 'Stima indicativa, IVA esclusa.';
         [`${t === 'E-commerce' ? 'Negozio Shopify' : 'Sito vetrina'} (base ${eur(cfg.base)})`, ...chosen.map((x) => `${x.label} (${x.quote ? 'su preventivo' : '+' + eur(x.add)})`)].forEach((txt) => {
           const li = document.createElement('li');

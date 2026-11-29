@@ -464,3 +464,20 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
 .a-light .a-calc-result .a-btn--line, .a-white .a-calc-result .a-btn--line { color: var(--on-dark); border-color: rgba(232,238,247,.42); }
 .a-light .a-calc-result .a-btn--line:hover, .a-white .a-calc-result .a-btn--line:hover { border-color: var(--cy); color: var(--cy); }
 .a-calc-result .a-btn + .a-btn { margin-top: .75rem; }
+
+/* ============================================================
+   MOTION — attivo solo con JS e senza prefers-reduced-motion
+============================================================ */
+[data-m] { opacity: 0; will-change: opacity, transform; }
+#scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1001; background: var(--cy); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #scroll-progress { display: none; } [data-m] { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .a-btn { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease; }
+  .a-btn:hover { transform: translateY(-2px); }
+  .a-btn:active { transform: translateY(0) scale(.98); }
+  .a-btn--primary:hover { box-shadow: 0 8px 22px rgba(76,201,232,.28); }
+  .a-work img, .a-photo img { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .a-work:hover img, .a-photo:hover img { transform: scale(1.02); }
+  .a-faq summary::after { transition: transform .25s ease; }
+  .a-faq details[open] summary::after { transform: rotate(180deg); }
+}
