@@ -80,11 +80,69 @@ function faq() {
   });
 }
 
+
+/** Titoli: ogni parola sale in sequenza. */
+function words() {
+  if (reduce()) return;
+  document.querySelectorAll<HTMLElement>('section .a-h2').forEach((h) => {
+    if (h.dataset.mw || h.closest('.a-hero, .a-calc-result, .a-pagehead')) return;
+    if (h.children.length) return;
+    h.dataset.mw = '1';
+    const text = h.textContent || '';
+    h.setAttribute('aria-label', text);
+    h.textContent = '';
+    text.split(/\s+/).filter(Boolean).forEach((w, i, arr) => {
+      const sp = document.createElement('span');
+      sp.className = 'm-w';
+      sp.setAttribute('aria-hidden', 'true');
+      sp.textContent = w;
+      h.appendChild(sp);
+      if (i < arr.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+    const ws = Array.from(h.querySelectorAll<HTMLElement>('.m-w'));
+    const show = () => ws.forEach((x) => { x.style.opacity = '1'; x.style.transform = 'none'; });
+    stopsView.push(inView(h, () => {
+      animate(ws, { opacity: [0, 1], transform: ['translateY(0.6em)', 'translateY(0em)'] },
+        { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: stagger(0.06) }).finished.then(show);
+    }, { amount: 0.6 }));
+  });
+}
+
+/** Linee e numeri dei passi: si attivano quando entrano in vista. */
+function steps() {
+  document.querySelectorAll<HTMLElement>('.a-steps').forEach((el) => {
+    stopsView.push(inView(el, () => { el.classList.add('m-in'); }, { amount: 0.3 }));
+  });
+}
+
+/** Card inclinate in 3D seguendo il mouse (solo puntatore preciso). */
+function tilt() {
+  if (reduce() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll<HTMLElement>('.a-card').forEach((c) => {
+    if (c.dataset.tilt) return;
+    c.dataset.tilt = '1';
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+    });
+    c.addEventListener('pointerleave', () => {
+      c.style.setProperty('--rx', '0deg');
+      c.style.setProperty('--ry', '0deg');
+    });
+  });
+}
+
 export function initMotion() {
   document.documentElement.classList.add('m-ready');
   reveal();
   parallaxAndProgress();
   faq();
+  words();
+  steps();
+  tilt();
 }
 
 /** Anima un numero (usato dal calcolatore). Il testo finale è sempre garantito. */

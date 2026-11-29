@@ -481,3 +481,70 @@ ol.a-ticks--num li::before { content: counter(n); border: 0; transform: none; to
   .a-faq summary::after { transition: transform .25s ease; }
   .a-faq details[open] summary::after { transform: rotate(180deg); }
 }
+
+/* ============================================================
+   MOTION 2 — versione più viva (solo senza prefers-reduced-motion)
+============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: bagliori che si muovono piano + griglia di punti */
+  .a-hero { position: relative; isolation: isolate; }
+  .a-hero::before, .a-hero::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+  .a-hero::before { width: 38rem; height: 38rem; left: -10rem; top: -14rem; background: radial-gradient(circle, rgba(76,201,232,.28), transparent 65%); animation: a-drift-a 16s ease-in-out infinite alternate; }
+  .a-hero::after { width: 34rem; height: 34rem; right: -8rem; bottom: -14rem; background: radial-gradient(circle, rgba(10,111,138,.55), transparent 65%); animation: a-drift-b 20s ease-in-out infinite alternate; }
+  .a-hero > .container { position: relative; }
+  .a-hero-grid { position: relative; }
+  .a-hero-grid::before { content: ''; position: absolute; inset: -4rem -2rem; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(169,184,206,.16) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); animation: a-grid 40s linear infinite; }
+  @keyframes a-drift-a { to { transform: translate(8rem, 5rem) scale(1.15); } }
+  @keyframes a-drift-b { to { transform: translate(-7rem, -4rem) scale(1.2); } }
+  @keyframes a-grid { to { background-position: 28px 28px; } }
+
+  /* Finestre del browser che fluttuano */
+  .a-frames .a-frame:nth-child(1) { animation: a-float 7s ease-in-out infinite; }
+  .a-frames .a-frame:nth-child(2) { animation: a-float 8s ease-in-out -3s infinite; }
+  @keyframes a-float { 50% { transform: translateY(-9px); } }
+
+  /* Parole in ciano con riflesso che scorre */
+  .a-hero .a-cy { background: linear-gradient(100deg, var(--cy) 30%, #bdf1ff 50%, var(--cy) 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: a-shine 5s ease-in-out 1.2s infinite; }
+  @keyframes a-shine { 0%, 55% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+
+  /* Pulsante principale dell'hero: alone che pulsa + riflesso al passaggio */
+  .a-hero .a-btn--primary { animation: a-pulse 3s ease-out 2s infinite; }
+  @keyframes a-pulse { 0% { box-shadow: 0 0 0 0 rgba(76,201,232,.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(76,201,232,0); } }
+  .a-btn--primary { position: relative; overflow: hidden; }
+  .a-btn--primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+  .a-btn--primary:hover::after { transform: translateX(120%); transition: transform .7s ease; }
+
+  /* Titoli: parole che salgono */
+  .m-w { display: inline-block; opacity: 0; transform: translateY(.6em); }
+
+  /* Menu: sottolineatura che si disegna */
+  .a-nav a.a-navlink:not([aria-current="page"]) { background-image: linear-gradient(var(--cy), var(--cy)); background-repeat: no-repeat; background-position: 50% calc(100% - 4px); background-size: 0 2px; transition: color .2s, background-size .3s ease; }
+  .a-nav a.a-navlink:not([aria-current="page"]):hover { background-size: calc(100% - 1.6rem) 2px; }
+  .a-brand::after { transition: width .35s ease; }
+  .a-brand:hover::after { width: 100%; }
+
+  /* Card: inclinazione 3D guidata dal mouse */
+  .a-card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, border-color .2s, box-shadow .25s; will-change: transform; }
+  .a-card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); box-shadow: 0 22px 40px -22px rgba(13,31,59,.45); }
+  .a-card:hover .a-photo img { transform: scale(1.06); }
+  .a-card-price { transition: color .25s; }
+  .a-card:hover .a-card-price { color: var(--teal); }
+
+  /* Passi: linea che si disegna e numeri che compaiono */
+  .a-steps { border-top-color: transparent; position: relative; }
+  .a-steps::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--cy); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s cubic-bezier(.22,1,.36,1); opacity: .7; }
+  .a-steps.m-in::before { transform: scaleX(1); }
+  .a-step::before { transform: scale(.4); opacity: 0; transform-origin: 0 50%; transition: transform .6s cubic-bezier(.34,1.56,.64,1), opacity .4s; }
+  .a-steps.m-in .a-step::before { transform: none; opacity: 1; }
+  .a-steps.m-in .a-step:nth-child(2)::before { transition-delay: .2s; }
+  .a-steps.m-in .a-step:nth-child(3)::before { transition-delay: .4s; }
+  .a-steps.m-in .a-step:nth-child(4)::before { transition-delay: .6s; }
+
+  /* Link: sottolineatura che cresce */
+  .a-link { text-underline-offset: 4px; transition: color .2s, text-decoration-thickness .2s; }
+  .a-link:hover { text-decoration-thickness: 4px; }
+
+  .a-band { transition: box-shadow .3s; }
+  .a-band:hover { box-shadow: 0 18px 40px -24px rgba(13,31,59,.5); }
+}
+@media (prefers-reduced-motion: reduce) { .m-w { opacity: 1; transform: none; } }
