@@ -18,7 +18,7 @@ Sito della web agency Habla Smart (hablasmart.it). Scopo unico: convertire i vis
 
 ## Positioning
 
-Siti e negozi online per attività locali, costruiti da un ingegnere del software con 12 anni di esperienza in grandi aziende (tra cui Accenture; oggi software in ambito finanziario). Una web agency che può anche costruire software su misura, cosa che le agenzie da template non possono fare.
+Siti e negozi online per attività locali, costruiti da un ingegnere del software con 12 anni di esperienza in grandi multinazionali (oggi software in ambito finanziario; non citare nomi di aziende). Una web agency che può anche costruire software su misura, cosa che le agenzie da template non possono fare.
 
 ## Capabilities and Constraints
 
