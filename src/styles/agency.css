@@ -101,6 +101,7 @@ a { text-underline-offset: 3px; }
 .a-btn--primary:hover { background: var(--cy-hover); }
 .a-btn--line { color: var(--on-dark); border-color: rgba(232,238,247,.42); }
 .a-btn--line:hover { border-color: var(--cy); color: var(--cy); }
+.a-btn[hidden] { display: none; }
 .a-btn--lg { min-height: 54px; padding: 0 1.8rem; font-size: 1rem; }
 .a-btn--sm { min-height: 40px; padding: 0 1.1rem; font-size: .875rem; }
 .a-btn:disabled { opacity: .55; cursor: not-allowed; }

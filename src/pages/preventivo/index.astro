@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { whatsappLink, hasWhatsapp } from '@/config';
 
 /**
  * Listino del calcolatore. Importi in euro, modificabili qui.
@@ -7,7 +8,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
  */
 const CALC = {
   'Sito vetrina': {
-    base: 600,
+    base: 800,
     extras: [
       { id: 'pagine', label: 'Più di 6 pagine', add: 200 },
       { id: 'blog', label: 'Blog o novità da aggiornare', add: 150 },
@@ -20,7 +21,7 @@ const CALC = {
     ],
   },
   'E-commerce': {
-    base: 1800,
+    base: 1900,
     extras: [
       { id: 'prodotti', label: 'Più di 50 prodotti da caricare', add: 300 },
       { id: 'spedizioni', label: 'Spedizioni o pagamenti particolari', add: 200 },
@@ -46,7 +47,7 @@ const CALC = {
   </section>
 
   <section class="a-section a-light">
-    <div class="container a-calc" data-calc={JSON.stringify(CALC)}>
+    <div class="container a-calc" data-calc={JSON.stringify(CALC)} data-wa={hasWhatsapp ? whatsappLink('Ciao, mi serve un software su misura. Vorrei parlarne.') : ''}>
 
       <div class="a-calc-main">
         <fieldset class="a-calc-step">
@@ -64,10 +65,11 @@ const CALC = {
 
       <aside class="a-calc-result" aria-live="polite">
         <p class="a-calc-label">Il tuo progetto parte</p>
-        <p class="a-calc-price" id="calc-price">da 600 €</p>
+        <p class="a-calc-price" id="calc-price">da 800 €</p>
         <p class="a-calc-sub" id="calc-sub">Stima indicativa, IVA esclusa.</p>
         <ul class="a-ticks" id="calc-list"></ul>
         <a class="a-btn a-btn--primary a-btn--lg" id="calc-cta" href="/contatti/">Chiedi il preventivo preciso</a>
+        <a class="a-btn a-btn--line a-btn--lg" id="calc-wa" href="#" target="_blank" rel="noopener noreferrer" hidden>Scrivici su WhatsApp</a>
         <p class="a-note">Gratis, senza impegno. Ti rispondiamo entro un giorno lavorativo.</p>
       </aside>
 
@@ -88,6 +90,7 @@ const CALC = {
     const subEl = document.getElementById('calc-sub')!;
     const listEl = document.getElementById('calc-list')!;
     const cta = document.getElementById('calc-cta') as HTMLAnchorElement;
+    const wa = document.getElementById('calc-wa') as HTMLAnchorElement;
     const eur = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 
     const tipo = () => (document.querySelector('input[name=tipo]:checked') as HTMLInputElement).value;
@@ -129,6 +132,10 @@ const CALC = {
         });
       }
       const note = chosen.length ? 'Extra richiesti: ' + chosen.map((x) => x.label).join(', ') + '.' : '';
+      const waUrl = root.dataset.wa || '';
+      wa.hidden = !(t === 'Software su misura' && waUrl);
+      wa.href = waUrl;
+      cta.textContent = t === 'Software su misura' ? 'Compila il modulo' : 'Chiedi il preventivo preciso';
       cta.href = '/contatti/?servizio=' + encodeURIComponent(t) + (note ? '&note=' + encodeURIComponent(note) : '');
     }
 

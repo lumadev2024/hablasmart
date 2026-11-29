@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { PRICES } from '@/config';
+import { PRICES, whatsappLink, hasWhatsapp } from '@/config';
 ---
 
 <BaseLayout
@@ -85,7 +85,10 @@ import { PRICES } from '@/config';
             <h3 class="a-h3">Dietro c'è esperienza vera</h3>
             <p>12 anni a costruire software per grandi aziende, anche in ambito finanziario, dove un errore costa caro. Lo stesso metodo lo portiamo nei progetti per te.</p>
             <p style="font-size:.9rem">Per chi vuole il dettaglio: Java, Spring Boot, Hibernate, SQL, Docker, Kubernetes, OpenShift, Jenkins, Maven.</p>
-            <a href="/contatti/" class="a-btn a-btn--primary a-btn--sm">Raccontaci il problema</a>
+            <div class="a-actions">
+              {hasWhatsapp && <a href={whatsappLink('Ciao, mi serve un software su misura. Vorrei parlarne.')} class="a-btn a-btn--primary a-btn--sm" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>}
+              <a href="/contatti/?servizio=Software%20su%20misura" class="a-btn a-btn--line a-btn--sm">Compila il modulo</a>
+            </div>
           </aside>
         </div>
       </div>

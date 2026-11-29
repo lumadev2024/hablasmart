@@ -55,6 +55,6 @@ Nessuno può prometterlo. Google dice che il posizionamento non si compra, e chi
 
 ## Come lavoriamo noi
 
-Ti mostriamo i lavori già online, ti diciamo i prezzi prima ([da 600 € per un sito vetrina](/prezzi/)), parli direttamente con chi costruisce il sito, e ti facciamo vedere l'anteprima mentre lavoriamo. Se una cosa non ti serve, te lo diciamo, anche se significa venderti di meno.
+Ti mostriamo i lavori già online, ti diciamo i prezzi prima ([da 800 € per un sito vetrina](/prezzi/)), parli direttamente con chi costruisce il sito, e ti facciamo vedere l'anteprima mentre lavoriamo. Se una cosa non ti serve, te lo diciamo, anche se significa venderti di meno.
 
 [Raccontaci il tuo progetto](/contatti/): rispondiamo con una proposta chiara.

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { whatsappLink, hasWhatsapp } from '@/config';
 ---
 
 <BaseLayout
-  title="Prezzi: siti web da 600 €, e-commerce da 1.800 €"
+  title="Prezzi: siti web da 800 €, e-commerce da 1.900 €"
   description="Prezzi di partenza chiari per sito vetrina, e-commerce Shopify e software su misura. Preventivo gratuito e senza impegno."
 >
 
@@ -19,7 +20,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       <div class="a-plans">
         <article class="a-plan a-plan--main">
           <h2>Sito vetrina</h2>
-          <p class="a-plan-price"><small>da</small>600 €</p>
+          <p class="a-plan-price"><small>da</small>800 €</p>
           <ul>
             <li>Fino a circa 6 pagine</li>
             <li>Perfetto su telefono e computer</li>
@@ -31,7 +32,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         </article>
         <article class="a-plan">
           <h2>E-commerce Shopify</h2>
-          <p class="a-plan-price"><small>da</small>1.800 €</p>
+          <p class="a-plan-price"><small>da</small>1.900 €</p>
           <ul>
             <li>Negozio con il tuo marchio</li>
             <li>Prodotti, pagamenti, spedizioni</li>
@@ -51,7 +52,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
             <li>Collegamento ai tuoi programmi</li>
             <li>Assistenza nel tempo</li>
           </ul>
-          <a href="/contatti/" class="a-btn a-btn--primary">Raccontaci il problema</a>
+          {hasWhatsapp && <a href={whatsappLink('Ciao, mi serve un software su misura. Vorrei parlarne.')} class="a-btn a-btn--primary" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>}
+          <a href="/contatti/?servizio=Software%20su%20misura" class="a-btn a-btn--line">Compila il modulo</a>
         </article>
       </div>
       <p class="a-note">Assistenza facoltativa da 29 €/mese. Dominio e hosting, se non li hai già, sono a parte. I prezzi sono "da": più pagine o funzioni speciali cambiano il preventivo. <strong>Soddisfatto o rifatto:</strong> se il lavoro non è come concordato, lo correggiamo senza costi in più. Vuoi una stima subito? Prova il <a class="a-link" href="/preventivo/">calcolatore</a>.</p>

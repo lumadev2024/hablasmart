@@ -46,6 +46,6 @@ Se vendi poche cose a una cerchia ristretta che già ti conosce, può andare. Ma
 
 ## Quanto costa partire
 
-Un sito vetrina fatto bene parte da **600 €**, come spieghiamo nella guida su [quanto costa un sito web per un'attività locale](/blog/quanto-costa-un-sito-web-per-attivita-locale/). È un costo che si ripaga con pochi clienti in più.
+Un sito vetrina fatto bene parte da **800 €**, come spieghiamo nella guida su [quanto costa un sito web per un'attività locale](/blog/quanto-costa-un-sito-web-per-attivita-locale/). È un costo che si ripaga con pochi clienti in più.
 
 Vuoi capire cosa servirebbe nel tuo caso? [Scrivici](/contatti/): ti rispondiamo con una proposta chiara.

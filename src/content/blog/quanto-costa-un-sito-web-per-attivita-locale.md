@@ -13,8 +13,8 @@ Se hai uno studio, un negozio o un'attività locale e stai pensando a un sito, l
 
 | Cosa ti serve | Costo indicativo |
 |---|---|
-| Sito vetrina di poche pagine | da 600 € |
-| Negozio online con Shopify | da 1.800 € |
+| Sito vetrina di poche pagine | da 800 € |
+| Negozio online con Shopify | da 1.900 € |
 | Software su misura | su preventivo, dopo un'analisi |
 
 Sotto i 500 € di solito si compra un modello già pronto, con poche personalizzazioni e nessuna assistenza. Può andare bene per iniziare, ma raramente porta clienti.

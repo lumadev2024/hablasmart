@@ -20,8 +20,8 @@ export function whatsappLink(message = 'Ciao, vorrei un preventivo per il mio si
 export const hasWhatsapp = WHATSAPP_NUMBER !== '';
 
 export const PRICES = {
-  vetrina: 'da 600 €',
-  ecommerce: 'da 1.800 €',
+  vetrina: 'da 800 €',
+  ecommerce: 'da 1.900 €',
   software: 'su preventivo',
   assistenza: 'da 29 €/mese',
 };

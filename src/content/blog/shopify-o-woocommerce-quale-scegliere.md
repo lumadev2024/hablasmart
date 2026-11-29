@@ -56,4 +56,4 @@ Scegliere solo guardando "quanto costa al mese". Il conto giusto include: spazio
 2. Stima quanti prodotti e quanti ordini al mese.
 3. Chiediti chi si occuperà del negozio ogni settimana.
 
-Se vuoi, ne parliamo insieme: [raccontaci cosa vendi](/contatti/). Se il negozio è piccolo, un preventivo chiaro parte da [1.800 €](/prezzi/).
+Se vuoi, ne parliamo insieme: [raccontaci cosa vendi](/contatti/). Se il negozio è piccolo, un preventivo chiaro parte da [1.900 €](/prezzi/).

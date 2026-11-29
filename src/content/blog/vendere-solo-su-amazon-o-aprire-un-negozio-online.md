@@ -47,6 +47,6 @@ La strategia che funziona per molti è usare entrambi:
 
 ## Quanto serve per partire
 
-Un negozio con [Shopify](/blog/shopify-o-woocommerce-quale-scegliere/) ben fatto parte da [1.800 €](/prezzi/) e ti permette di vendere anche quando il tuo negozio fisico è chiuso. Include catalogo, pagamenti e spedizioni configurati, più la formazione per gestirlo.
+Un negozio con [Shopify](/blog/shopify-o-woocommerce-quale-scegliere/) ben fatto parte da [1.900 €](/prezzi/) e ti permette di vendere anche quando il tuo negozio fisico è chiuso. Include catalogo, pagamenti e spedizioni configurati, più la formazione per gestirlo.
 
 Se vuoi capire se nel tuo caso conviene, [scrivici](/contatti/): facciamo il conto insieme, senza impegno.

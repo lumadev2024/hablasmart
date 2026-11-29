@@ -9,7 +9,7 @@ const giuffre = PROJECTS[0];
 const faqs = [
   {
     q: 'Quanto costa un sito per uno studio dentistico?',
-    a: 'Il sito vetrina parte da 600 €. Il prezzo preciso dipende da quante pagine servono e da cosa vuoi dentro. Per una stima in un minuto prova il calcolatore.',
+    a: 'Il sito vetrina parte da 800 €. Il prezzo preciso dipende da quante pagine servono e da cosa vuoi dentro. Per una stima in un minuto prova il calcolatore.',
   },
   {
     q: 'Quanto tempo ci vuole?',
@@ -50,13 +50,13 @@ const serviceLd = {
   serviceType: 'Realizzazione di siti web',
   provider: { '@type': 'ProfessionalService', name: 'Habla Smart', url: 'https://hablasmart.it' },
   areaServed: 'IT',
-  offers: { '@type': 'Offer', priceCurrency: 'EUR', price: '600', description: 'Sito vetrina, prezzo di partenza' },
+  offers: { '@type': 'Offer', priceCurrency: 'EUR', price: '800', description: 'Sito vetrina, prezzo di partenza' },
 };
 ---
 
 <BaseLayout
   title="Siti web per studi dentistici"
-  description="Ti facciamo un sito che porta pazienti in studio: veloce, chiaro, con scheda Google e pulsante per contattarti. Da 600 €. Preventivo gratuito."
+  description="Ti facciamo un sito che porta pazienti in studio: veloce, chiaro, con scheda Google e pulsante per contattarti. Da 800 €. Preventivo gratuito."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
@@ -72,7 +72,7 @@ const serviceLd = {
           <a href="#richiesta" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
           {hasWhatsapp && <a href={whatsappLink('Ciao, ho uno studio dentistico e vorrei un preventivo per il sito.')} class="a-btn a-btn--line a-btn--lg">Scrivici su WhatsApp</a>}
         </div>
-        <p class="a-hero-note">Sito vetrina da 600 €. Preventivo gratuito, senza impegno.</p>
+        <p class="a-hero-note">Sito vetrina da 800 €. Preventivo gratuito, senza impegno.</p>
         <ul class="a-trust">
           <li>Risposta entro un giorno lavorativo</li>
           <li>Prezzo scritto prima di iniziare</li>
@@ -156,7 +156,7 @@ const serviceLd = {
     <div class="container">
       <div class="a-head">
         <h2 class="a-h2">Quanto costa</h2>
-        <p class="a-lead">Il sito vetrina parte da 600 €, fino a circa 6 pagine. Più pagine, testi scritti da noi, foto professionali o un blog si aggiungono al prezzo, e li vedi nel calcolatore.</p>
+        <p class="a-lead">Il sito vetrina parte da 800 €, fino a circa 6 pagine. Più pagine, testi scritti da noi, foto professionali o un blog si aggiungono al prezzo, e li vedi nel calcolatore.</p>
       </div>
       <ul class="a-ticks">
         <li>Sito vetrina: {PRICES.vetrina}</li>
