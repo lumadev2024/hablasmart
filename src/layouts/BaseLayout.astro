@@ -86,6 +86,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
   <meta name="twitter:image"       content={ogImageURL} />
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <slot name="head" />
 
   <ViewTransitions />
 

@@ -1,0 +1,218 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrowserFrame from '@/components/BrowserFrame.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { PRICES, PROJECTS, whatsappLink, hasWhatsapp } from '@/config';
+
+const giuffre = PROJECTS[0];
+
+const faqs = [
+  {
+    q: 'Quanto costa un sito per uno studio dentistico?',
+    a: 'Il sito vetrina parte da 600 €. Il prezzo preciso dipende da quante pagine servono e da cosa vuoi dentro. Per una stima in un minuto prova il calcolatore.',
+  },
+  {
+    q: 'Quanto tempo ci vuole?',
+    a: 'Di solito poche settimane, da quando abbiamo testi e foto. Il tempo preciso è scritto nel preventivo.',
+  },
+  {
+    q: 'Devo preparare io i testi?',
+    a: 'No. Ci racconti lo studio e li scriviamo noi. I testi che parlano di cure li approvi tu prima della pubblicazione.',
+  },
+  {
+    q: 'Il sito mi fa comparire primo su Google?',
+    a: 'Nessuno può garantirlo, e noi non lo promettiamo. Costruiamo il sito perché sia veloce, chiaro e pronto per farti trovare da chi cerca quello che fai nella tua zona.',
+  },
+  {
+    q: 'Posso far contattare lo studio dal sito?',
+    a: 'Sì: pulsanti per chiamare e scrivere su WhatsApp e un modulo di richiesta. Una prenotazione online collegata alla tua agenda si valuta caso per caso.',
+  },
+  {
+    q: 'E dopo la messa online?',
+    a: "Restiamo a disposizione per modifiche e dubbi. L'assistenza è facoltativa e parte da 29 € al mese.",
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Siti web per studi dentistici',
+  serviceType: 'Realizzazione di siti web',
+  provider: { '@type': 'ProfessionalService', name: 'Habla Smart', url: 'https://hablasmart.it' },
+  areaServed: 'IT',
+  offers: { '@type': 'Offer', priceCurrency: 'EUR', price: '600', description: 'Sito vetrina, prezzo di partenza' },
+};
+---
+
+<BaseLayout
+  title="Siti web per studi dentistici"
+  description="Ti facciamo un sito che porta pazienti in studio: veloce, chiaro, con scheda Google e pulsante per contattarti. Da 600 €. Preventivo gratuito."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+
+  <section class="a-hero">
+    <div class="container a-hero-grid">
+      <div class="a-hero-copy">
+        <h1 class="a-h1">Siti web per studi dentistici che portano <span class="a-cy">pazienti</span> in studio.</h1>
+        <p class="a-hero-sub">
+          Se chi cerca "dentista" su Google non ti trova, va dal collega. Facciamo il sito che ti fa trovare, ti fa scegliere e ti fa contattare.
+        </p>
+        <div class="a-actions">
+          <a href="#richiesta" class="a-btn a-btn--primary a-btn--lg">Chiedi un preventivo gratuito</a>
+          {hasWhatsapp && <a href={whatsappLink('Ciao, ho uno studio dentistico e vorrei un preventivo per il sito.')} class="a-btn a-btn--line a-btn--lg">Scrivici su WhatsApp</a>}
+        </div>
+        <p class="a-hero-note">Sito vetrina da 600 €. Preventivo gratuito, senza impegno.</p>
+        <ul class="a-trust">
+          <li>Risposta entro un giorno lavorativo</li>
+          <li>Prezzo scritto prima di iniziare</li>
+          <li>Parli con chi costruisce il sito</li>
+          <li>Soddisfatto o rifatto</li>
+        </ul>
+      </div>
+      <div class="a-frames">
+        <BrowserFrame src={giuffre.image} label={giuffre.host} alt={giuffre.alt} eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-white">
+    <div class="container">
+      <div class="a-head">
+        <h2 class="a-h2">Ti riconosci in una di queste?</h2>
+        <p class="a-lead">Sono i motivi per cui uno studio perde pazienti online. Si risolvono tutti.</p>
+      </div>
+      <ul class="a-pains">
+        <li><b>Il sito non compare su Google.</b> Chi cerca un trattamento nella tua zona trova altri studi.</li>
+        <li><b>Il sito c'è, ma si legge male dal telefono.</b> I pazienti guardano da lì, e se non capiscono in pochi secondi se ne vanno.</li>
+        <li><b>Non si capisce come contattarvi.</b> Il numero non si tocca per chiamare, il modulo è nascosto.</li>
+        <li><b>Una pagina per tutto.</b> Chi cerca l'implantologia trova una pagina generica, non quella che stava cercando.</li>
+        <li><b>La scheda Google è incompleta.</b> Poche foto, orari non aggiornati, nessun collegamento col sito.</li>
+      </ul>
+      <p class="a-pains-cta">
+        <a href="/preventivo/" class="a-btn a-btn--primary">Scopri quanto costa risolverlo</a>
+        <a href="#richiesta" class="a-btn a-btn--line">Dicci qual è il tuo caso</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="a-section a-dark2">
+    <div class="container a-split">
+      <div>
+        <h2 class="a-h2">Cosa facciamo per il tuo studio</h2>
+        <p class="a-lead">Un sito pensato per far scegliere lo studio a chi sta cercando un dentista, e per far contattare te.</p>
+        <a href="/servizi/#vetrina" class="a-btn a-btn--line">Vedi cosa include il sito vetrina</a>
+      </div>
+      <dl class="a-defs">
+        <div><dt>Una pagina per ogni trattamento</dt><dd>Implantologia, ortodonzia, igiene e gli altri trattamenti dello studio, ognuno con la sua pagina. Chi cerca quel trattamento trova la risposta.</dd></div>
+        <div><dt>Perfetto sul telefono</dt><dd>Veloce da aprire e semplice da leggere con una mano. È da lì che arrivano quasi tutti i pazienti.</dd></div>
+        <div><dt>Sedi, orari e mappa</dt><dd>Dove sei, quando ci sei, come arrivare. Sempre aggiornati e facili da trovare.</dd></div>
+        <div><dt>Contatto in un tocco</dt><dd>Pulsanti per chiamare e scrivere su WhatsApp, più un modulo di richiesta. Il paziente sa subito cosa fare.</dd></div>
+        <div><dt>Scheda Google collegata</dt><dd>Il sito e la tua scheda su Google si parlano, così chi ti trova su Google arriva dove deve.</dd></div>
+        <div><dt>Testi che approvi tu</dt><dd>Scriviamo noi i testi, partendo da quello che ci racconti. Quelli sulle cure li approvi tu prima di pubblicare.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="a-section a-white">
+    <div class="container">
+      <div class="a-head">
+        <h2 class="a-h2">Un caso reale: Studio Dentistico Giuffrè</h2>
+        <p class="a-lead">Aprilo dal telefono e giudica tu.</p>
+      </div>
+      <article class="a-work">
+        <BrowserFrame src={giuffre.image} label={giuffre.host} alt={giuffre.alt} />
+        <div>
+          <h3 class="a-h3" style="font-size:1.5rem">{giuffre.name}</h3>
+          <p class="a-work-meta">{giuffre.type} · {giuffre.who}</p>
+          <p>{giuffre.text}</p>
+          <a class="a-link" href={giuffre.url} target="_blank" rel="noopener noreferrer">Visita {giuffre.host}</a>
+        </div>
+      </article>
+      <div class="a-band">
+        <div>
+          <strong>Quanto costerebbe per il tuo studio?</strong>
+          <p>Scegli cosa ti serve e vedi il prezzo in un minuto. Nessun dato da lasciare.</p>
+        </div>
+        <div class="a-band-actions">
+          <a href="/preventivo/" class="a-btn a-btn--primary">Calcola il prezzo</a>
+          <a href="#richiesta" class="a-btn a-btn--line">Chiedi un preventivo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-light">
+    <div class="container">
+      <div class="a-head">
+        <h2 class="a-h2">Quanto costa</h2>
+        <p class="a-lead">Il sito vetrina parte da 600 €, fino a circa 6 pagine. Più pagine, testi scritti da noi, foto professionali o un blog si aggiungono al prezzo, e li vedi nel calcolatore.</p>
+      </div>
+      <ul class="a-ticks">
+        <li>Sito vetrina: {PRICES.vetrina}</li>
+        <li>Assistenza facoltativa: {PRICES.assistenza}</li>
+        <li>Dominio e hosting, se non li hai già, sono a parte</li>
+        <li>Prezzo e tempi scritti nel preventivo, prima di iniziare</li>
+        <li>Soddisfatto o rifatto: se il lavoro non è come concordato, lo correggiamo senza costi in più</li>
+      </ul>
+      <p class="a-pains-cta"><a href="/preventivo/" class="a-btn a-btn--primary">Calcola il prezzo del tuo studio</a></p>
+    </div>
+  </section>
+
+  <section class="a-section a-dark" style="padding-bottom:clamp(2.5rem, 5vw, 4rem)">
+    <div class="container">
+      <div class="a-head">
+        <h2 class="a-h2">Quattro passi. Zero sorprese.</h2>
+      </div>
+      <div class="a-steps">
+        <div class="a-step"><h3 class="a-h3">Ci parliamo</h3><p>Una chiamata o un messaggio: capiamo lo studio e cosa ti serve.</p></div>
+        <div class="a-step"><h3 class="a-h3">Preventivo chiaro</h3><p>Cosa facciamo, in quanto tempo, quanto costa. Per iscritto, prima di iniziare.</p></div>
+        <div class="a-step"><h3 class="a-h3">Costruiamo</h3><p>Ti mostriamo l'anteprima mentre lavoriamo. Correggiamo insieme.</p></div>
+        <div class="a-step"><h3 class="a-h3">Online e assistenza</h3><p>Pubblichiamo e restiamo a disposizione per modifiche e dubbi.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-white">
+    <div class="container">
+      <div class="a-head">
+        <h2 class="a-h2">Domande che ci fanno gli studi</h2>
+      </div>
+      <div class="a-faq">
+        {faqs.map((f) => (
+          <details><summary>{f.q}</summary><p>{f.a}{f.q.startsWith('Quanto costa') && <> <a class="a-link" href="/preventivo/">Vai al calcolatore</a>.</>}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-cta a-dark2" id="richiesta">
+    <div class="container a-cta-split">
+      <div>
+        <h2 class="a-h2">Raccontaci il tuo studio.</h2>
+        <p class="a-lead">Compila il modulo: ti rispondiamo entro un giorno lavorativo con una proposta chiara.</p>
+        <ul class="a-ticks a-ticks--dark">
+          <li>Preventivo gratuito e senza impegno</li>
+          <li>Prezzo e tempi scritti prima di iniziare</li>
+          <li>Parli direttamente con chi costruisce il sito</li>
+          <li>Soddisfatto o rifatto: se non è come concordato, lo correggiamo senza costi in più</li>
+        </ul>
+        <p class="a-cta-alt">Vuoi prima farti un'idea? <a class="a-link" href="/preventivo/">Calcola quanto costa</a>.</p>
+      </div>
+      <div class="a-formcard">
+        <LeadForm compact id="dentisti" defaultService="Sito vetrina" />
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
